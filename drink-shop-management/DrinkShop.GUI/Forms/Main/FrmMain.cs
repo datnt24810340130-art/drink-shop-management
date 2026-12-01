@@ -1,4 +1,6 @@
 using DrinkShop.GUI.Helpers;
+using DrinkShop.GUI.Forms.Tables;
+using DrinkShop.GUI.Forms.Transactions;
 
 namespace DrinkShop.GUI.Forms;
 

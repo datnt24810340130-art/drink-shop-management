@@ -12,4 +12,6 @@ public class DanhMucBLL
     private readonly DanhMucDAL _danhMucDAL = new();
 
     // TODO: Lê Tuấn Anh - Hiện thực kiểm tra nghiệp vụ cho Danh mục
+
+    public List<DanhMucDTO> GetAllDanhMuc() => _danhMucDAL.GetAllDanhMuc();
 }
