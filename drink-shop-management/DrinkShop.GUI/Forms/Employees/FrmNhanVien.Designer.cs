@@ -49,8 +49,6 @@ partial class FrmNhanVien
 
     private void InitializeComponent()
     {
-        DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
         pnlLeft = new Panel();
         dgvNhanVien = new DataGridView();
         pnlSearch = new Panel();
@@ -92,7 +90,6 @@ partial class FrmNhanVien
         // 
         // pnlLeft
         // 
-        pnlLeft.BackColor = Color.Transparent;
         pnlLeft.Controls.Add(dgvNhanVien);
         pnlLeft.Controls.Add(pnlSearch);
         pnlLeft.Controls.Add(lblTitle);
@@ -108,27 +105,7 @@ partial class FrmNhanVien
         // 
         dgvNhanVien.AllowUserToAddRows = false;
         dgvNhanVien.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvNhanVien.BackgroundColor = Color.White;
-        dgvNhanVien.BorderStyle = BorderStyle.None;
-        dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle1.BackColor = Color.FromArgb(44, 62, 80);
-        dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-        dataGridViewCellStyle1.ForeColor = Color.White;
-        dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-        dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-        dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-        dgvNhanVien.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-        dgvNhanVien.ColumnHeadersHeight = 38;
-        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle2.BackColor = SystemColors.Window;
-        dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-        dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-        dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(204, 239, 232);
-        dataGridViewCellStyle2.SelectionForeColor = Color.FromArgb(30, 39, 44);
-        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-        dgvNhanVien.DefaultCellStyle = dataGridViewCellStyle2;
         dgvNhanVien.Dock = DockStyle.Fill;
-        dgvNhanVien.EnableHeadersVisualStyles = false;
         dgvNhanVien.Location = new Point(0, 123);
         dgvNhanVien.Margin = new Padding(3, 4, 3, 4);
         dgvNhanVien.MultiSelect = false;
@@ -169,7 +146,6 @@ partial class FrmNhanVien
         // lblSearch
         // 
         lblSearch.AutoSize = true;
-        lblSearch.ForeColor = Color.FromArgb(44, 62, 80);
         lblSearch.Location = new Point(2, 15);
         lblSearch.Name = "lblSearch";
         lblSearch.Size = new Size(70, 20);
@@ -179,8 +155,6 @@ partial class FrmNhanVien
         // lblTitle
         // 
         lblTitle.Dock = DockStyle.Top;
-        lblTitle.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold);
-        lblTitle.ForeColor = Color.FromArgb(44, 62, 80);
         lblTitle.Location = new Point(0, 0);
         lblTitle.Name = "lblTitle";
         lblTitle.Size = new Size(895, 59);
@@ -190,7 +164,6 @@ partial class FrmNhanVien
         // 
         // pnlRight
         // 
-        pnlRight.BackColor = Color.White;
         pnlRight.Controls.Add(pnlEditor);
         pnlRight.Dock = DockStyle.Right;
         pnlRight.Location = new Point(923, 16);
@@ -203,7 +176,6 @@ partial class FrmNhanVien
         // pnlEditor
         // 
         pnlEditor.AutoScroll = true;
-        pnlEditor.BackColor = Color.White;
         pnlEditor.Controls.Add(lblThongTinNhanVien);
         pnlEditor.Controls.Add(lblHoTen);
         pnlEditor.Controls.Add(txtHoTen);
@@ -232,8 +204,6 @@ partial class FrmNhanVien
         // lblThongTinNhanVien
         // 
         lblThongTinNhanVien.AutoSize = true;
-        lblThongTinNhanVien.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-        lblThongTinNhanVien.ForeColor = Color.FromArgb(44, 62, 80);
         lblThongTinNhanVien.Location = new Point(21, 24);
         lblThongTinNhanVien.Name = "lblThongTinNhanVien";
         lblThongTinNhanVien.Padding = new Padding(0, 3, 0, 5);
@@ -244,7 +214,6 @@ partial class FrmNhanVien
         // lblHoTen
         // 
         lblHoTen.AutoSize = true;
-        lblHoTen.ForeColor = Color.FromArgb(70, 83, 92);
         lblHoTen.Location = new Point(21, 69);
         lblHoTen.Name = "lblHoTen";
         lblHoTen.Size = new Size(54, 20);
@@ -254,8 +223,6 @@ partial class FrmNhanVien
         // txtHoTen
         // 
         txtHoTen.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtHoTen.BackColor = Color.FromArgb(248, 249, 250);
-        txtHoTen.BorderStyle = BorderStyle.FixedSingle;
         txtHoTen.Location = new Point(21, 95);
         txtHoTen.Margin = new Padding(3, 4, 3, 4);
         txtHoTen.Name = "txtHoTen";
@@ -265,7 +232,6 @@ partial class FrmNhanVien
         // lblSoDienThoai
         // 
         lblSoDienThoai.AutoSize = true;
-        lblSoDienThoai.ForeColor = Color.FromArgb(70, 83, 92);
         lblSoDienThoai.Location = new Point(21, 135);
         lblSoDienThoai.Name = "lblSoDienThoai";
         lblSoDienThoai.Size = new Size(97, 20);
@@ -275,8 +241,6 @@ partial class FrmNhanVien
         // txtSoDienThoai
         // 
         txtSoDienThoai.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtSoDienThoai.BackColor = Color.FromArgb(248, 249, 250);
-        txtSoDienThoai.BorderStyle = BorderStyle.FixedSingle;
         txtSoDienThoai.Location = new Point(21, 160);
         txtSoDienThoai.Margin = new Padding(3, 4, 3, 4);
         txtSoDienThoai.Name = "txtSoDienThoai";
@@ -286,7 +250,6 @@ partial class FrmNhanVien
         // lblEmail
         // 
         lblEmail.AutoSize = true;
-        lblEmail.ForeColor = Color.FromArgb(70, 83, 92);
         lblEmail.Location = new Point(21, 200);
         lblEmail.Name = "lblEmail";
         lblEmail.Size = new Size(46, 20);
@@ -296,8 +259,6 @@ partial class FrmNhanVien
         // txtEmail
         // 
         txtEmail.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtEmail.BackColor = Color.FromArgb(248, 249, 250);
-        txtEmail.BorderStyle = BorderStyle.FixedSingle;
         txtEmail.Location = new Point(21, 225);
         txtEmail.Margin = new Padding(3, 4, 3, 4);
         txtEmail.Name = "txtEmail";
@@ -307,8 +268,6 @@ partial class FrmNhanVien
         // lblTaiKhoan
         // 
         lblTaiKhoan.AutoSize = true;
-        lblTaiKhoan.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-        lblTaiKhoan.ForeColor = Color.FromArgb(44, 62, 80);
         lblTaiKhoan.Location = new Point(21, 269);
         lblTaiKhoan.Name = "lblTaiKhoan";
         lblTaiKhoan.Size = new Size(171, 23);
@@ -318,7 +277,6 @@ partial class FrmNhanVien
         // lblTenDangNhap
         // 
         lblTenDangNhap.AutoSize = true;
-        lblTenDangNhap.ForeColor = Color.FromArgb(70, 83, 92);
         lblTenDangNhap.Location = new Point(21, 309);
         lblTenDangNhap.Name = "lblTenDangNhap";
         lblTenDangNhap.Size = new Size(107, 20);
@@ -328,8 +286,6 @@ partial class FrmNhanVien
         // txtTenDangNhap
         // 
         txtTenDangNhap.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtTenDangNhap.BackColor = Color.FromArgb(248, 249, 250);
-        txtTenDangNhap.BorderStyle = BorderStyle.FixedSingle;
         txtTenDangNhap.Location = new Point(21, 335);
         txtTenDangNhap.Margin = new Padding(3, 4, 3, 4);
         txtTenDangNhap.Name = "txtTenDangNhap";
@@ -339,7 +295,6 @@ partial class FrmNhanVien
         // lblMatKhau
         // 
         lblMatKhau.AutoSize = true;
-        lblMatKhau.ForeColor = Color.FromArgb(70, 83, 92);
         lblMatKhau.Location = new Point(21, 375);
         lblMatKhau.Name = "lblMatKhau";
         lblMatKhau.Size = new Size(70, 20);
@@ -349,8 +304,6 @@ partial class FrmNhanVien
         // txtMatKhau
         // 
         txtMatKhau.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        txtMatKhau.BackColor = Color.FromArgb(248, 249, 250);
-        txtMatKhau.BorderStyle = BorderStyle.FixedSingle;
         txtMatKhau.Location = new Point(21, 400);
         txtMatKhau.Margin = new Padding(3, 4, 3, 4);
         txtMatKhau.Name = "txtMatKhau";
@@ -361,7 +314,6 @@ partial class FrmNhanVien
         // lblQuyen
         // 
         lblQuyen.AutoSize = true;
-        lblQuyen.ForeColor = Color.FromArgb(70, 83, 92);
         lblQuyen.Location = new Point(21, 440);
         lblQuyen.Name = "lblQuyen";
         lblQuyen.Size = new Size(51, 20);
@@ -381,7 +333,6 @@ partial class FrmNhanVien
         // chkTrangThai
         // 
         chkTrangThai.AutoSize = true;
-        chkTrangThai.ForeColor = Color.FromArgb(44, 62, 80);
         chkTrangThai.Location = new Point(21, 513);
         chkTrangThai.Margin = new Padding(3, 4, 3, 4);
         chkTrangThai.Name = "chkTrangThai";
@@ -392,7 +343,6 @@ partial class FrmNhanVien
         // lblMessage
         // 
         lblMessage.AutoSize = true;
-        lblMessage.ForeColor = Color.FromArgb(192, 57, 43);
         lblMessage.Location = new Point(21, 555);
         lblMessage.Name = "lblMessage";
         lblMessage.Padding = new Padding(0, 8, 0, 8);
@@ -401,7 +351,6 @@ partial class FrmNhanVien
         // 
         // pnlActions
         // 
-        pnlActions.BackColor = Color.White;
         pnlActions.Controls.Add(btnThem);
         pnlActions.Controls.Add(btnSua);
         pnlActions.Controls.Add(btnKhoa);
@@ -412,114 +361,82 @@ partial class FrmNhanVien
         pnlActions.Location = new Point(18, 570);
         pnlActions.Margin = new Padding(3, 4, 3, 4);
         pnlActions.Name = "pnlActions";
-        pnlActions.Size = new Size(349, 347);
+        pnlActions.Size = new Size(349, 108);
         pnlActions.TabIndex = 16;
         // 
         // btnThem
         // 
-        btnThem.BackColor = Color.FromArgb(26, 188, 156);
         btnThem.Cursor = Cursors.Hand;
-        btnThem.FlatAppearance.BorderSize = 0;
-        btnThem.FlatStyle = FlatStyle.Flat;
-        btnThem.ForeColor = Color.White;
-        btnThem.Location = new Point(-2, 8);
+        btnThem.Location = new Point(0, 8);
         btnThem.Margin = new Padding(3, 4, 3, 4);
         btnThem.Name = "btnThem";
-        btnThem.Size = new Size(112, 45);
+        btnThem.Size = new Size(108, 42);
         btnThem.TabIndex = 0;
         btnThem.Text = "Thêm";
-        btnThem.UseVisualStyleBackColor = false;
         btnThem.Click += btnThem_Click;
         // 
         // btnSua
         // 
-        btnSua.BackColor = Color.FromArgb(52, 152, 219);
         btnSua.Cursor = Cursors.Hand;
-        btnSua.FlatAppearance.BorderSize = 0;
-        btnSua.FlatStyle = FlatStyle.Flat;
-        btnSua.ForeColor = Color.White;
-        btnSua.Location = new Point(116, 8);
+        btnSua.Location = new Point(120, 8);
         btnSua.Margin = new Padding(3, 4, 3, 4);
         btnSua.Name = "btnSua";
-        btnSua.Size = new Size(112, 45);
+        btnSua.Size = new Size(108, 42);
         btnSua.TabIndex = 1;
         btnSua.Text = "Sửa";
-        btnSua.UseVisualStyleBackColor = false;
         btnSua.Click += btnSua_Click;
         // 
         // btnKhoa
         // 
-        btnKhoa.BackColor = Color.FromArgb(230, 126, 34);
         btnKhoa.Cursor = Cursors.Hand;
-        btnKhoa.FlatAppearance.BorderSize = 0;
-        btnKhoa.FlatStyle = FlatStyle.Flat;
-        btnKhoa.ForeColor = Color.White;
-        btnKhoa.Location = new Point(235, 8);
+        btnKhoa.Location = new Point(240, 8);
         btnKhoa.Margin = new Padding(3, 4, 3, 4);
         btnKhoa.Name = "btnKhoa";
-        btnKhoa.Size = new Size(112, 45);
+        btnKhoa.Size = new Size(108, 42);
         btnKhoa.TabIndex = 2;
-        btnKhoa.Text = "Khóa / Mở";
-        btnKhoa.UseVisualStyleBackColor = false;
+        btnKhoa.Text = "Khóa";
         btnKhoa.Click += btnKhoa_Click;
         // 
         // btnLuu
         // 
-        btnLuu.BackColor = Color.FromArgb(39, 174, 96);
         btnLuu.Cursor = Cursors.Hand;
-        btnLuu.FlatAppearance.BorderSize = 0;
-        btnLuu.FlatStyle = FlatStyle.Flat;
-        btnLuu.ForeColor = Color.White;
-        btnLuu.Location = new Point(0, 60);
+        btnLuu.Location = new Point(0, 58);
         btnLuu.Margin = new Padding(3, 4, 3, 4);
         btnLuu.Name = "btnLuu";
-        btnLuu.Size = new Size(112, 45);
+        btnLuu.Size = new Size(108, 42);
         btnLuu.TabIndex = 3;
         btnLuu.Text = "Lưu";
-        btnLuu.UseVisualStyleBackColor = false;
         btnLuu.Click += btnLuu_Click;
         // 
         // btnHuy
         // 
-        btnHuy.BackColor = Color.FromArgb(127, 140, 141);
         btnHuy.Cursor = Cursors.Hand;
-        btnHuy.FlatAppearance.BorderSize = 0;
-        btnHuy.FlatStyle = FlatStyle.Flat;
-        btnHuy.ForeColor = Color.White;
-        btnHuy.Location = new Point(118, 60);
+        btnHuy.Location = new Point(120, 58);
         btnHuy.Margin = new Padding(3, 4, 3, 4);
         btnHuy.Name = "btnHuy";
-        btnHuy.Size = new Size(112, 45);
+        btnHuy.Size = new Size(108, 42);
         btnHuy.TabIndex = 4;
         btnHuy.Text = "Hủy";
-        btnHuy.UseVisualStyleBackColor = false;
         btnHuy.Click += btnHuy_Click;
         // 
         // btnLamMoi
         // 
-        btnLamMoi.BackColor = Color.FromArgb(44, 62, 80);
         btnLamMoi.Cursor = Cursors.Hand;
-        btnLamMoi.FlatAppearance.BorderSize = 0;
-        btnLamMoi.FlatStyle = FlatStyle.Flat;
-        btnLamMoi.ForeColor = Color.White;
-        btnLamMoi.Location = new Point(235, 60);
+        btnLamMoi.Location = new Point(240, 58);
         btnLamMoi.Margin = new Padding(3, 4, 3, 4);
         btnLamMoi.Name = "btnLamMoi";
-        btnLamMoi.Size = new Size(112, 45);
+        btnLamMoi.Size = new Size(108, 42);
         btnLamMoi.TabIndex = 5;
         btnLamMoi.Text = "Làm mới";
-        btnLamMoi.UseVisualStyleBackColor = false;
         btnLamMoi.Click += btnLamMoi_Click;
         // 
         // FrmNhanVien
         // 
         AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        BackColor = Color.FromArgb(245, 247, 248);
         ClientSize = new Size(1371, 933);
         Controls.Add(pnlLeft);
         Controls.Add(pnlRight);
-        Font = new Font("Segoe UI", 9F);
         Margin = new Padding(3, 4, 3, 4);
         MinimumSize = new Size(1140, 784);
         Name = "FrmNhanVien";

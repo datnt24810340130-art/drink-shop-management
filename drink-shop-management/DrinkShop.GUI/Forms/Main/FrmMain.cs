@@ -4,8 +4,9 @@ namespace DrinkShop.GUI.Forms;
 
 public partial class FrmMain : Form
 {
-    private static readonly Color SidebarColor = Color.FromArgb(30, 39, 44);
-    private static readonly Color AccentColor = Color.FromArgb(26, 188, 156);
+    private static readonly Color SidebarColor = Color.White;
+    private static readonly Color SidebarTextColor = Color.FromArgb(30, 30, 30);
+    private static readonly Color AccentColor = Color.FromArgb(46, 134, 222);
     private readonly Dictionary<string, Button> _navigationButtons = new();
 
     public FrmMain()
@@ -114,8 +115,12 @@ public partial class FrmMain : Form
         foreach (Button button in _navigationButtons.Values)
         {
             button.BackColor = SidebarColor;
+            button.ForeColor = SidebarTextColor;
+            button.Font = new Font("Segoe UI", 9.5F);
         }
         activeButton.BackColor = AccentColor;
+        activeButton.ForeColor = Color.White;
+        activeButton.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
     }
 
     private void UpdateClock()
@@ -134,16 +139,16 @@ public partial class FrmMain : Form
                 Text = title,
                 Dock = DockStyle.Top,
                 Height = 55,
-                Font = new Font("Segoe UI Semibold", 20F, FontStyle.Bold),
-                ForeColor = Color.FromArgb(44, 62, 80)
+                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
+                ForeColor = Color.Black
             };
             var descriptionLabel = new Label
             {
                 Text = description,
                 Dock = DockStyle.Top,
                 Height = 45,
-                Font = new Font("Segoe UI", 11F),
-                ForeColor = Color.FromArgb(100, 112, 121)
+                Font = new Font("Segoe UI", 10.5F),
+                ForeColor = Color.DimGray
             };
             Controls.Add(descriptionLabel);
             Controls.Add(titleLabel);
