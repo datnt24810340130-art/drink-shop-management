@@ -1,6 +1,6 @@
-using DrinkShop.GUI.Forms.Transactions;
+using DrinkShop.GUI.Forms;
 
-namespace DrinkShop.GUI.Forms;
+namespace DrinkShop.GUI;
 
 internal static class Program
 {
@@ -8,6 +8,6 @@ internal static class Program
     private static void Main()
     {
         ApplicationConfiguration.Initialize();
-        Application.Run(new FrmMain());
+        Application.Run(new FrmLogin());
     }
 }

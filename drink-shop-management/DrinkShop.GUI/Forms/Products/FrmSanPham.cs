@@ -1,5 +1,4 @@
 using DrinkShop.BLL;
-using DrinkShop.GUI.Helpers;
 
 namespace DrinkShop.GUI.Forms;
 
@@ -13,6 +12,5 @@ public partial class FrmSanPham : Form
     public FrmSanPham()
     {
         InitializeComponent();
-        FormTheme.Apply(this);
     }
 }

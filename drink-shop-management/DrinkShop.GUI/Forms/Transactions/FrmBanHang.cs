@@ -8,7 +8,6 @@ using DrinkShop.GUI.Forms.Tables;
 using DrinkShop.GUI.Helpers;
 using System;
 using System.Collections.Generic;
-using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 
@@ -66,12 +65,8 @@ public partial class FrmBanHang : Form
                 Height = 92,
                 Margin = new Padding(6),
                 Text = $"{ban.TenBan}\n({ban.TrangThai})",
-                Tag = ban,
-                Font = new Font("Segoe UI", 9.5F, FontStyle.Bold),
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
+                Tag = ban
             };
-            btn.FlatAppearance.BorderSize = 0;
 
             if (ban.TrangThai == "Có khách")
             {
@@ -120,14 +115,8 @@ public partial class FrmBanHang : Form
                 Width = 122,
                 Height = 82,
                 Margin = new Padding(6),
-                Text = $"{sp.TenSanPham}\n{sp.DonGia:N0} đ",
-                Font = new Font("Segoe UI", 9F, FontStyle.Bold),
-                BackColor = Color.FromArgb(244, 246, 249),
-                ForeColor = Color.FromArgb(44, 62, 80),
-                FlatStyle = FlatStyle.Flat,
-                Cursor = Cursors.Hand
+                Text = $"{sp.TenSanPham}\n{sp.DonGia:N0} đ"
             };
-            btnMon.FlatAppearance.BorderColor = Color.LightGray;
 
             btnMon.Click += (s, ev) => ThemMonVaoGio(sp);
             flpThucDon.Controls.Add(btnMon);

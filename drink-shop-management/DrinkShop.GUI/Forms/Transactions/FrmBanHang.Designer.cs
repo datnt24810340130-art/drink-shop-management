@@ -122,8 +122,6 @@ partial class FrmBanHang
         // 
         // pnlBan
         // 
-        pnlBan.BackColor = Color.White;
-        pnlBan.BorderStyle = BorderStyle.FixedSingle;
         pnlBan.Controls.Add(flpBan);
         pnlBan.Controls.Add(lblSoDoBan);
         pnlBan.Dock = DockStyle.Fill;
@@ -137,7 +135,6 @@ partial class FrmBanHang
         // flpBan
         // 
         flpBan.AutoScroll = true;
-        flpBan.BackColor = Color.White;
         flpBan.Dock = DockStyle.Fill;
         flpBan.Location = new Point(8, 44);
         flpBan.Name = "flpBan";
@@ -147,12 +144,10 @@ partial class FrmBanHang
         // 
         // lblSoDoBan
         // 
-        lblSoDoBan.BackColor = Color.FromArgb(44, 62, 80);
         lblSoDoBan.Dock = DockStyle.Top;
-        lblSoDoBan.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-        lblSoDoBan.ForeColor = Color.White;
         lblSoDoBan.Location = new Point(8, 8);
         lblSoDoBan.Name = "lblSoDoBan";
+        lblSoDoBan.Tag = "SectionHeader";
         lblSoDoBan.Size = new Size(269, 36);
         lblSoDoBan.TabIndex = 0;
         lblSoDoBan.Text = "SƠ ĐỒ BÀN";
@@ -160,8 +155,6 @@ partial class FrmBanHang
         // 
         // pnlThucDon
         // 
-        pnlThucDon.BackColor = Color.White;
-        pnlThucDon.BorderStyle = BorderStyle.FixedSingle;
         pnlThucDon.Controls.Add(flpThucDon);
         pnlThucDon.Controls.Add(pnlTimKiem);
         pnlThucDon.Controls.Add(lblThucDon);
@@ -176,7 +169,6 @@ partial class FrmBanHang
         // flpThucDon
         // 
         flpThucDon.AutoScroll = true;
-        flpThucDon.BackColor = Color.White;
         flpThucDon.Dock = DockStyle.Fill;
         flpThucDon.Location = new Point(8, 86);
         flpThucDon.Name = "flpThucDon";
@@ -186,7 +178,6 @@ partial class FrmBanHang
         // 
         // pnlTimKiem
         // 
-        pnlTimKiem.BackColor = Color.FromArgb(244, 246, 249);
         pnlTimKiem.Controls.Add(txtTimMon);
         pnlTimKiem.Controls.Add(cboDanhMuc);
         pnlTimKiem.Dock = DockStyle.Top;
@@ -219,12 +210,10 @@ partial class FrmBanHang
         // 
         // lblThucDon
         // 
-        lblThucDon.BackColor = Color.FromArgb(44, 62, 80);
         lblThucDon.Dock = DockStyle.Top;
-        lblThucDon.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-        lblThucDon.ForeColor = Color.White;
         lblThucDon.Location = new Point(8, 8);
         lblThucDon.Name = "lblThucDon";
+        lblThucDon.Tag = "SectionHeader";
         lblThucDon.Size = new Size(394, 36);
         lblThucDon.TabIndex = 0;
         lblThucDon.Text = "THỰC ĐƠN ĐỒ UỐNG";
@@ -232,8 +221,6 @@ partial class FrmBanHang
         // 
         // pnlGioHang
         // 
-        pnlGioHang.BackColor = Color.White;
-        pnlGioHang.BorderStyle = BorderStyle.FixedSingle;
         pnlGioHang.Controls.Add(dgvGioHang);
         pnlGioHang.Controls.Add(pnlGhiChu);
         pnlGioHang.Controls.Add(pnlChuyenGop);
@@ -252,12 +239,9 @@ partial class FrmBanHang
         dgvGioHang.AllowUserToAddRows = false;
         dgvGioHang.AllowUserToDeleteRows = false;
         dgvGioHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvGioHang.BackgroundColor = Color.White;
-        dgvGioHang.BorderStyle = BorderStyle.None;
         dgvGioHang.ColumnHeadersHeight = 36;
         dgvGioHang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
         dgvGioHang.Dock = DockStyle.Fill;
-        dgvGioHang.EnableHeadersVisualStyles = false;
         dgvGioHang.Location = new Point(8, 44);
         dgvGioHang.MultiSelect = false;
         dgvGioHang.Name = "dgvGioHang";
@@ -271,7 +255,6 @@ partial class FrmBanHang
         // 
         // pnlGhiChu
         // 
-        pnlGhiChu.BackColor = Color.White;
         pnlGhiChu.Controls.Add(txtGhiChuMon);
         pnlGhiChu.Controls.Add(btnCapNhatGhiChu);
         pnlGhiChu.Controls.Add(btnXoaMon);
@@ -293,37 +276,24 @@ partial class FrmBanHang
         // 
         // btnCapNhatGhiChu
         // 
-        btnCapNhatGhiChu.BackColor = Color.FromArgb(26, 188, 156);
-        btnCapNhatGhiChu.Cursor = Cursors.Hand;
-        btnCapNhatGhiChu.FlatAppearance.BorderSize = 0;
-        btnCapNhatGhiChu.FlatStyle = FlatStyle.Flat;
-        btnCapNhatGhiChu.ForeColor = Color.White;
         btnCapNhatGhiChu.Location = new Point(0, 0);
         btnCapNhatGhiChu.Name = "btnCapNhatGhiChu";
         btnCapNhatGhiChu.Size = new Size(72, 34);
         btnCapNhatGhiChu.TabIndex = 1;
-        btnCapNhatGhiChu.Text = "Ghi chú";
-        btnCapNhatGhiChu.UseVisualStyleBackColor = false;
+        btnCapNhatGhiChu.Text = "Cập nhật ghi chú";
         btnCapNhatGhiChu.Click += btnCapNhatGhiChu_Click;
         // 
         // btnXoaMon
         // 
-        btnXoaMon.BackColor = Color.FromArgb(192, 57, 43);
-        btnXoaMon.Cursor = Cursors.Hand;
-        btnXoaMon.FlatAppearance.BorderSize = 0;
-        btnXoaMon.FlatStyle = FlatStyle.Flat;
-        btnXoaMon.ForeColor = Color.White;
         btnXoaMon.Location = new Point(0, 0);
         btnXoaMon.Name = "btnXoaMon";
         btnXoaMon.Size = new Size(76, 34);
         btnXoaMon.TabIndex = 2;
         btnXoaMon.Text = "Xóa món";
-        btnXoaMon.UseVisualStyleBackColor = false;
         btnXoaMon.Click += btnXoaMon_Click;
         // 
         // pnlChuyenGop
         // 
-        pnlChuyenGop.BackColor = Color.White;
         pnlChuyenGop.Controls.Add(cboBanChuyenGop);
         pnlChuyenGop.Controls.Add(btnChuyenBan);
         pnlChuyenGop.Controls.Add(btnGopBan);
@@ -346,37 +316,24 @@ partial class FrmBanHang
         // 
         // btnChuyenBan
         // 
-        btnChuyenBan.BackColor = Color.FromArgb(41, 128, 185);
-        btnChuyenBan.Cursor = Cursors.Hand;
-        btnChuyenBan.FlatAppearance.BorderSize = 0;
-        btnChuyenBan.FlatStyle = FlatStyle.Flat;
-        btnChuyenBan.ForeColor = Color.White;
         btnChuyenBan.Location = new Point(0, 0);
         btnChuyenBan.Name = "btnChuyenBan";
         btnChuyenBan.Size = new Size(88, 34);
         btnChuyenBan.TabIndex = 1;
         btnChuyenBan.Text = "Chuyển bàn";
-        btnChuyenBan.UseVisualStyleBackColor = false;
         btnChuyenBan.Click += btnChuyenBan_Click;
         // 
         // btnGopBan
         // 
-        btnGopBan.BackColor = Color.FromArgb(142, 68, 173);
-        btnGopBan.Cursor = Cursors.Hand;
-        btnGopBan.FlatAppearance.BorderSize = 0;
-        btnGopBan.FlatStyle = FlatStyle.Flat;
-        btnGopBan.ForeColor = Color.White;
         btnGopBan.Location = new Point(0, 0);
         btnGopBan.Name = "btnGopBan";
         btnGopBan.Size = new Size(76, 34);
         btnGopBan.TabIndex = 2;
         btnGopBan.Text = "Gộp bàn";
-        btnGopBan.UseVisualStyleBackColor = false;
         btnGopBan.Click += btnGopBan_Click;
         // 
         // pnlThanhToan
         // 
-        pnlThanhToan.BackColor = Color.FromArgb(244, 246, 249);
         pnlThanhToan.Controls.Add(tblThanhToan);
         pnlThanhToan.Dock = DockStyle.Bottom;
         pnlThanhToan.Location = new Point(8, 445);
@@ -467,8 +424,6 @@ partial class FrmBanHang
         // txtKhachCanTra
         // 
         txtKhachCanTra.Dock = DockStyle.Fill;
-        txtKhachCanTra.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        txtKhachCanTra.ForeColor = Color.FromArgb(192, 57, 43);
         txtKhachCanTra.Location = new Point(162, 57);
         txtKhachCanTra.Name = "txtKhachCanTra";
         txtKhachCanTra.ReadOnly = true;
@@ -534,48 +489,32 @@ partial class FrmBanHang
         // 
         // btnLuuOrder
         // 
-        btnLuuOrder.BackColor = Color.FromArgb(230, 126, 34);
-        btnLuuOrder.Cursor = Cursors.Hand;
         btnLuuOrder.Dock = DockStyle.Fill;
-        btnLuuOrder.FlatAppearance.BorderSize = 0;
-        btnLuuOrder.FlatStyle = FlatStyle.Flat;
-        btnLuuOrder.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-        btnLuuOrder.ForeColor = Color.White;
         btnLuuOrder.Location = new Point(2, 4);
         btnLuuOrder.Margin = new Padding(2, 4, 3, 2);
         btnLuuOrder.Name = "btnLuuOrder";
         btnLuuOrder.Size = new Size(181, 42);
         btnLuuOrder.TabIndex = 0;
-        btnLuuOrder.Text = "LƯU ORDER";
-        btnLuuOrder.UseVisualStyleBackColor = false;
+        btnLuuOrder.Text = "Lưu order";
         btnLuuOrder.Click += btnLuuOrder_Click;
         // 
         // btnThanhToan
         // 
-        btnThanhToan.BackColor = Color.FromArgb(39, 174, 96);
-        btnThanhToan.Cursor = Cursors.Hand;
         btnThanhToan.Dock = DockStyle.Fill;
-        btnThanhToan.FlatAppearance.BorderSize = 0;
-        btnThanhToan.FlatStyle = FlatStyle.Flat;
-        btnThanhToan.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-        btnThanhToan.ForeColor = Color.White;
         btnThanhToan.Location = new Point(189, 4);
         btnThanhToan.Margin = new Padding(3, 4, 2, 2);
         btnThanhToan.Name = "btnThanhToan";
         btnThanhToan.Size = new Size(182, 42);
         btnThanhToan.TabIndex = 1;
-        btnThanhToan.Text = "THANH TOÁN";
-        btnThanhToan.UseVisualStyleBackColor = false;
+        btnThanhToan.Text = "Thanh toán";
         btnThanhToan.Click += btnThanhToan_Click;
         // 
         // lblBanDangChon
         // 
-        lblBanDangChon.BackColor = Color.FromArgb(0, 128, 128);
         lblBanDangChon.Dock = DockStyle.Top;
-        lblBanDangChon.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-        lblBanDangChon.ForeColor = Color.White;
         lblBanDangChon.Location = new Point(8, 8);
         lblBanDangChon.Name = "lblBanDangChon";
+        lblBanDangChon.Tag = "SectionHeader";
         lblBanDangChon.Size = new Size(395, 36);
         lblBanDangChon.TabIndex = 0;
         lblBanDangChon.Text = "Chưa chọn bàn";
@@ -585,10 +524,8 @@ partial class FrmBanHang
         // 
         AutoScaleDimensions = new SizeF(9F, 21F);
         AutoScaleMode = AutoScaleMode.Font;
-        BackColor = Color.FromArgb(244, 246, 249);
         ClientSize = new Size(1150, 680);
         Controls.Add(tblMain);
-        Font = new Font("Segoe UI", 9.5F);
         MinimumSize = new Size(1000, 620);
         Name = "FrmBanHang";
         Padding = new Padding(10);

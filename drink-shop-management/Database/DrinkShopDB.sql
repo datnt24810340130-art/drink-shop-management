@@ -4,40 +4,7 @@ BEGIN
 END;
 GO
 
-IF NOT EXISTS (SELECT 1 FROM sys.server_principals WHERE name = N'drinkshop')
-BEGIN
-	CREATE LOGIN [drinkshop] WITH PASSWORD = '123498', CHECK_POLICY = OFF;
-END;
-GO
-
 USE DrinkShopDB;
-GO
-
-IF NOT EXISTS (SELECT 1 FROM sys.database_principals WHERE name = N'drinkshop')
-BEGIN
-	CREATE USER [drinkshop] FOR LOGIN [drinkshop];
-END;
-GO
-
-IF NOT EXISTS
-(
-	SELECT 1
-	FROM sys.database_role_members drm
-	INNER JOIN sys.database_principals role_principal ON role_principal.principal_id = drm.role_principal_id
-	INNER JOIN sys.database_principals member_principal ON member_principal.principal_id = drm.member_principal_id
-	WHERE role_principal.name = N'db_datareader' AND member_principal.name = N'drinkshop'
-)
-	ALTER ROLE db_datareader ADD MEMBER [drinkshop];
-
-IF NOT EXISTS
-(
-	SELECT 1
-	FROM sys.database_role_members drm
-	INNER JOIN sys.database_principals role_principal ON role_principal.principal_id = drm.role_principal_id
-	INNER JOIN sys.database_principals member_principal ON member_principal.principal_id = drm.member_principal_id
-	WHERE role_principal.name = N'db_datawriter' AND member_principal.name = N'drinkshop'
-)
-	ALTER ROLE db_datawriter ADD MEMBER [drinkshop];
 GO
 
 IF OBJECT_ID(N'dbo.Quyen', N'U') IS NULL
@@ -174,29 +141,4 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_NhanVien_HoTen' AND o
 GO
 IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = N'IX_TaiKhoan_MaQuyen' AND object_id = OBJECT_ID(N'dbo.TaiKhoan'))
 	CREATE INDEX IX_TaiKhoan_MaQuyen ON dbo.TaiKhoan(MaQuyen);
-GO
-
-IF NOT EXISTS (SELECT 1 FROM dbo.Quyen WHERE TenQuyen = N'Quản trị viên')
-	INSERT INTO dbo.Quyen (TenQuyen) VALUES (N'Quản trị viên');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.Quyen WHERE TenQuyen = N'Thu ngân')
-	INSERT INTO dbo.Quyen (TenQuyen) VALUES (N'Thu ngân');
-GO
-
-DECLARE @MaQuyenAdmin INT = (SELECT MaQuyen FROM dbo.Quyen WHERE TenQuyen = N'Quản trị viên');
-DECLARE @MaTaiKhoanAdmin INT;
-
-IF NOT EXISTS (SELECT 1 FROM dbo.TaiKhoan WHERE TenDangNhap = 'admin')
-BEGIN
-	INSERT INTO dbo.TaiKhoan (TenDangNhap, MatKhau, MaQuyen, TrangThai)
-	VALUES ('admin', CONVERT(VARCHAR(64), HASHBYTES('SHA2_256', '123456'), 2), @MaQuyenAdmin, 1);
-END;
-
-SET @MaTaiKhoanAdmin = (SELECT MaTaiKhoan FROM dbo.TaiKhoan WHERE TenDangNhap = 'admin');
-
-IF NOT EXISTS (SELECT 1 FROM dbo.NhanVien WHERE MaTaiKhoan = @MaTaiKhoanAdmin)
-BEGIN
-	INSERT INTO dbo.NhanVien (HoTen, SoDienThoai, Email, MaTaiKhoan)
-	VALUES (N'Quản trị viên', '0000000000', 'admin@drinkshop.local', @MaTaiKhoanAdmin);
-END;
 GO

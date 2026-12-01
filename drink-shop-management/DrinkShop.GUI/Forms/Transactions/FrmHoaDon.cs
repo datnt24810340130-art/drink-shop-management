@@ -5,7 +5,6 @@ using System.Drawing.Printing;
 using System.Windows.Forms;
 using DrinkShop.BLL.Transactions;
 using DrinkShop.DTO.Transactions;
-using DrinkShop.GUI.Helpers;
 
 namespace DrinkShop.GUI.Forms.Transactions;
 
@@ -21,69 +20,20 @@ public partial class FrmHoaDon : Form
     public FrmHoaDon()
     {
         InitializeComponent();
-        FormTheme.Apply(this);
-        ApplyInvoiceViewStyle();
+        ConfigureGridBehavior(dgvHoaDon);
+        ConfigureGridBehavior(dgvChiTiet);
     }
 
-    private void ApplyInvoiceViewStyle()
-    {
-        StyleSectionHeader(label4);
-        StyleSectionHeader(label3);
-        StyleActionButton(btnLoc, FormTheme.AccentColor);
-        StyleActionButton(btnInHoaDon, Color.FromArgb(52, 152, 219));
-        StyleGrid(dgvHoaDon);
-        StyleGrid(dgvChiTiet);
-    }
-
-    private static void StyleSectionHeader(Label label)
-    {
-        label.BackColor = FormTheme.HeadingColor;
-        label.ForeColor = Color.White;
-        label.Font = new Font("Segoe UI Semibold", 10F, FontStyle.Bold);
-        label.TextAlign = ContentAlignment.MiddleLeft;
-        label.Padding = new Padding(14, 0, 0, 0);
-    }
-
-    private static void StyleActionButton(Button button, Color backColor)
-    {
-        button.BackColor = backColor;
-        button.Cursor = Cursors.Hand;
-        button.FlatStyle = FlatStyle.Flat;
-        button.FlatAppearance.BorderSize = 0;
-        button.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        button.ForeColor = Color.White;
-        button.UseVisualStyleBackColor = false;
-    }
-
-    private static void StyleGrid(DataGridView grid)
+    private static void ConfigureGridBehavior(DataGridView grid)
     {
         grid.AllowUserToAddRows = false;
         grid.AllowUserToDeleteRows = false;
         grid.AllowUserToResizeRows = false;
         grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        grid.BackgroundColor = FormTheme.CardColor;
-        grid.BorderStyle = BorderStyle.None;
-        grid.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-        grid.EnableHeadersVisualStyles = false;
-        grid.GridColor = Color.FromArgb(224, 228, 231);
         grid.MultiSelect = false;
         grid.ReadOnly = true;
         grid.RowHeadersVisible = false;
-        grid.RowTemplate.Height = 34;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        grid.ColumnHeadersHeight = 36;
-        grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        grid.ColumnHeadersDefaultCellStyle.BackColor = FormTheme.HeadingColor;
-        grid.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
-        grid.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-        grid.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-        grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.True;
-        grid.DefaultCellStyle.BackColor = FormTheme.CardColor;
-        grid.DefaultCellStyle.ForeColor = FormTheme.HeadingColor;
-        grid.DefaultCellStyle.SelectionBackColor = FormTheme.AccentLightColor;
-        grid.DefaultCellStyle.SelectionForeColor = FormTheme.HeadingColor;
-        grid.DefaultCellStyle.Padding = new Padding(6, 0, 6, 0);
-        grid.AlternatingRowsDefaultCellStyle.BackColor = FormTheme.InputColor;
     }
 
     private static void ConfigureHoaDonColumns(DataGridView grid)
@@ -262,12 +212,14 @@ public partial class FrmHoaDon : Form
         y += 10;
         g.DrawString("----------------------------------------------------------------------", fontThuong, brush, left, y); y += 25;
 
-        decimal thanhToan = _hoaDonDangChon.TongTien * (100 - _hoaDonDangChon.GiamGia) / 100m;
-        g.DrawString($"Tổng cộng: {_hoaDonDangChon.TongTien:N0} VNĐ", fontThuong, brush, left + 280, y); y += 22;
-        g.DrawString($"Giảm giá ({_hoaDonDangChon.GiamGia}%): -{_hoaDonDangChon.TongTien - thanhToan:N0} VNĐ", fontThuong, brush, left + 280, y); y += 24;
+        decimal tongGoc = 0;
+        foreach (var item in _chiTietDangChon) tongGoc += item.ThanhTien;
+        decimal thanhToan = _hoaDonDangChon.TongTien;
+        decimal tienGiam = tongGoc - thanhToan;
+
+        g.DrawString($"Tổng cộng: {tongGoc:N0} VNĐ", fontThuong, brush, left + 280, y); y += 22;
+        g.DrawString($"Giảm giá ({_hoaDonDangChon.GiamGia}%): -{tienGiam:N0} VNĐ", fontThuong, brush, left + 280, y); y += 24;
         g.DrawString($"KHÁCH CẦN TRẢ: {thanhToan:N0} VNĐ", fontDam, brush, left + 280, y); y += 24;
-        g.DrawString($"Tiền khách đưa: {_hoaDonDangChon.TienKhachDua:N0} VNĐ", fontThuong, brush, left + 280, y); y += 22;
-        g.DrawString($"Tiền thừa trả lại: {_hoaDonDangChon.TienThoi:N0} VNĐ", fontThuong, brush, left + 280, y); y += 35;
 
         g.DrawString("Cảm ơn quý khách và hẹn gặp lại!", fontDam, brush, left + 120, y);
     }

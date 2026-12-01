@@ -58,7 +58,7 @@ public class HoaDonBLL
         }
 
         tienThoi = tienKhachDua - tongThanhToan;
-        bool kq = _hoaDonDAL.ThanhToanHoaDon(maHoaDon, maBan, tongThanhToan, tienGiam, tienKhachDua, tienThoi);
+        bool kq = _hoaDonDAL.ThanhToanHoaDon(maHoaDon, maBan, tongThanhToan, (int)phanTramGiamGia, tienKhachDua, tienThoi);
         message = kq ? "Thanh toán thành công!" : "Thanh toán thất bại!";
         return kq;
     }

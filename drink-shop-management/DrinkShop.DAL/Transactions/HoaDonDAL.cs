@@ -27,7 +27,7 @@ public class HoaDonDAL
             MaNV = Convert.ToInt32(r["MaNV"]),
             NgayTao = Convert.ToDateTime(r["NgayTao"]),
             TongTien = Convert.ToDecimal(r["TongTien"]),
-            GiamGia = Convert.ToDecimal(r["GiamGia"]),
+            GiamGia = Convert.ToInt32(r["GiamGia"]),
             TienKhachDua = Convert.ToDecimal(r["TienKhachDua"]),
             TienThoi = Convert.ToDecimal(r["TienThoi"]),
             TrangThai = r["TrangThai"].ToString() ?? ""
@@ -137,7 +137,7 @@ public class HoaDonDAL
     }
 
     // 4. Thanh toán & trả bàn bằng SqlTransaction
-    public bool ThanhToanHoaDon(int maHoaDon, int maBan, decimal tongTien, decimal giamGia, decimal tienKhachDua, decimal tienThoi)
+    public bool ThanhToanHoaDon(int maHoaDon, int maBan, decimal tongTien, int giamGia, decimal tienKhachDua, decimal tienThoi)
     {
         using SqlConnection conn = DatabaseHelper.GetConnection();
         using SqlTransaction trans = conn.BeginTransaction();
@@ -288,7 +288,7 @@ public class HoaDonDAL
                 TenNhanVien = r["TenNhanVien"].ToString() ?? "",
                 NgayTao = Convert.ToDateTime(r["NgayTao"]),
                 TongTien = Convert.ToDecimal(r["TongTien"]),
-                GiamGia = Convert.ToDecimal(r["GiamGia"]),
+                GiamGia = Convert.ToInt32(r["GiamGia"]),
                 TienKhachDua = Convert.ToDecimal(r["TienKhachDua"]),
                 TienThoi = Convert.ToDecimal(r["TienThoi"]),
                 TrangThai = r["TrangThai"].ToString() ?? ""

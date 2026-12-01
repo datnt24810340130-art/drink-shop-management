@@ -22,7 +22,6 @@ partial class FrmBan
 
     private void InitializeComponent()
     {
-        DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
         lblTitle = new Label();
         lblListTitle = new Label();
         lblListHint = new Label();
@@ -47,8 +46,6 @@ partial class FrmBan
         // lblTitle
         // 
         lblTitle.Dock = DockStyle.Top;
-        lblTitle.Font = new Font("Segoe UI Semibold", 18F, FontStyle.Bold);
-        lblTitle.ForeColor = Color.FromArgb(44, 62, 80);
         lblTitle.Location = new Point(32, 32);
         lblTitle.Name = "lblTitle";
         lblTitle.Size = new Size(936, 45);
@@ -58,8 +55,6 @@ partial class FrmBan
         // 
         // panel1
         // 
-        panel1.BackColor = Color.White;
-        panel1.BorderStyle = BorderStyle.FixedSingle;
         panel1.Controls.Add(lblFormHint);
         panel1.Controls.Add(lblFormTitle);
         panel1.Controls.Add(btnLamMoi);
@@ -82,10 +77,9 @@ partial class FrmBan
         // lblListTitle
         // 
         lblListTitle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        lblListTitle.Font = new Font("Segoe UI Semibold", 11F, FontStyle.Bold);
-        lblListTitle.ForeColor = Color.FromArgb(44, 62, 80);
         lblListTitle.Location = new Point(24, 82);
         lblListTitle.Name = "lblListTitle";
+        lblListTitle.Tag = "SectionHeader";
         lblListTitle.Size = new Size(600, 25);
         lblListTitle.TabIndex = 2;
         lblListTitle.Text = "Danh sách bàn";
@@ -93,8 +87,6 @@ partial class FrmBan
         // lblListHint
         // 
         lblListHint.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        lblListHint.Font = new Font("Segoe UI", 9F);
-        lblListHint.ForeColor = Color.FromArgb(100, 112, 121);
         lblListHint.Location = new Point(24, 105);
         lblListHint.Name = "lblListHint";
         lblListHint.Size = new Size(600, 25);
@@ -103,18 +95,15 @@ partial class FrmBan
         // 
         // lblFormTitle
         // 
-        lblFormTitle.Font = new Font("Segoe UI Semibold", 13F, FontStyle.Bold);
-        lblFormTitle.ForeColor = Color.FromArgb(44, 62, 80);
         lblFormTitle.Location = new Point(24, 22);
         lblFormTitle.Name = "lblFormTitle";
+        lblFormTitle.Tag = "SectionHeader";
         lblFormTitle.Size = new Size(286, 28);
         lblFormTitle.TabIndex = 0;
         lblFormTitle.Text = "Thông tin bàn";
         // 
         // lblFormHint
         // 
-        lblFormHint.Font = new Font("Segoe UI", 9F);
-        lblFormHint.ForeColor = Color.FromArgb(100, 112, 121);
         lblFormHint.Location = new Point(24, 51);
         lblFormHint.Name = "lblFormHint";
         lblFormHint.Size = new Size(286, 35);
@@ -123,62 +112,38 @@ partial class FrmBan
         // 
         // btnLamMoi
         // 
-        btnLamMoi.BackColor = Color.FromArgb(92, 107, 115);
-        btnLamMoi.Cursor = Cursors.Hand;
-        btnLamMoi.FlatStyle = FlatStyle.Flat;
-        btnLamMoi.FlatAppearance.BorderSize = 0;
-        btnLamMoi.ForeColor = Color.White;
         btnLamMoi.Location = new Point(166, 362);
         btnLamMoi.Name = "btnLamMoi";
         btnLamMoi.Size = new Size(128, 40);
         btnLamMoi.TabIndex = 9;
         btnLamMoi.Text = "Làm mới";
-        btnLamMoi.UseVisualStyleBackColor = false;
         btnLamMoi.Click += btnLamMoi_Click;
         // 
         // btnSua
         // 
-        btnSua.BackColor = Color.FromArgb(52, 152, 219);
-        btnSua.Cursor = Cursors.Hand;
-        btnSua.FlatStyle = FlatStyle.Flat;
-        btnSua.FlatAppearance.BorderSize = 0;
-        btnSua.ForeColor = Color.White;
         btnSua.Location = new Point(24, 362);
         btnSua.Name = "btnSua";
         btnSua.Size = new Size(128, 40);
         btnSua.TabIndex = 8;
         btnSua.Text = "Sửa";
-        btnSua.UseVisualStyleBackColor = false;
         btnSua.Click += btnSua_Click;
         // 
         // btnXoa
         // 
-        btnXoa.BackColor = Color.FromArgb(192, 57, 43);
-        btnXoa.Cursor = Cursors.Hand;
-        btnXoa.FlatStyle = FlatStyle.Flat;
-        btnXoa.FlatAppearance.BorderSize = 0;
-        btnXoa.ForeColor = Color.White;
         btnXoa.Location = new Point(166, 312);
         btnXoa.Name = "btnXoa";
         btnXoa.Size = new Size(128, 40);
         btnXoa.TabIndex = 7;
         btnXoa.Text = "Xóa";
-        btnXoa.UseVisualStyleBackColor = false;
         btnXoa.Click += btnXoa_Click;
         // 
         // btnThem
         // 
-        btnThem.BackColor = Color.FromArgb(26, 188, 156);
-        btnThem.Cursor = Cursors.Hand;
-        btnThem.FlatStyle = FlatStyle.Flat;
-        btnThem.FlatAppearance.BorderSize = 0;
-        btnThem.ForeColor = Color.White;
         btnThem.Location = new Point(24, 312);
         btnThem.Name = "btnThem";
         btnThem.Size = new Size(128, 40);
         btnThem.TabIndex = 6;
         btnThem.Text = "Thêm";
-        btnThem.UseVisualStyleBackColor = false;
         btnThem.Click += btnThem_Click;
         // 
         // cboTrangThai
@@ -240,27 +205,8 @@ partial class FrmBan
         dgvBan.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         dgvBan.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvBan.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.None;
-        dgvBan.BackgroundColor = Color.White;
-        dgvBan.BorderStyle = BorderStyle.None;
-        dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-        dataGridViewCellStyle2.BackColor = Color.FromArgb(44, 62, 80);
-        dataGridViewCellStyle2.Font = new Font("Segoe UI Semibold", 9F, FontStyle.Bold);
-        dataGridViewCellStyle2.ForeColor = Color.White;
-        dataGridViewCellStyle2.SelectionBackColor = Color.FromArgb(44, 62, 80);
-        dataGridViewCellStyle2.SelectionForeColor = Color.White;
-        dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-        dgvBan.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
         dgvBan.ColumnHeadersHeight = 42;
         dgvBan.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-        dgvBan.DefaultCellStyle = new DataGridViewCellStyle
-        {
-            BackColor = Color.White,
-            Font = new Font("Segoe UI", 9.5F),
-            ForeColor = Color.FromArgb(44, 62, 80),
-            SelectionBackColor = Color.FromArgb(204, 239, 232),
-            SelectionForeColor = Color.FromArgb(30, 39, 44)
-        };
-        dgvBan.EnableHeadersVisualStyles = false;
         dgvBan.Location = new Point(24, 132);
         dgvBan.Name = "dgvBan";
         dgvBan.ReadOnly = true;
@@ -275,14 +221,12 @@ partial class FrmBan
         // 
         AutoScaleDimensions = new SizeF(9F, 21F);
         AutoScaleMode = AutoScaleMode.Font;
-        BackColor = Color.FromArgb(245, 247, 248);
         ClientSize = new Size(1000, 650);
         Controls.Add(dgvBan);
         Controls.Add(panel1);
         Controls.Add(lblListHint);
         Controls.Add(lblListTitle);
         Controls.Add(lblTitle);
-        Font = new Font("Segoe UI", 9.5F);
         Name = "FrmBan";
         Padding = new Padding(24);
         Text = "Quản lý bàn";

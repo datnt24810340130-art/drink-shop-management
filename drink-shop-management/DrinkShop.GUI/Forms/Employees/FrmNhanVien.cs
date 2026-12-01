@@ -1,7 +1,6 @@
 using System.Data;
 using DrinkShop.BLL;
 using DrinkShop.DTO;
-using DrinkShop.GUI.Helpers;
 using Microsoft.Data.SqlClient;
 
 namespace DrinkShop.GUI.Forms;
@@ -18,7 +17,6 @@ public partial class FrmNhanVien : Form
     public FrmNhanVien()
     {
         InitializeComponent();
-        FormTheme.Apply(this);
     }
 
     private void btnThem_Click(object? sender, EventArgs e) => BeginAdd();

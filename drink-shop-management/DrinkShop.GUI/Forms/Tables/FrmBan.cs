@@ -2,7 +2,6 @@ using System;
 using System.Windows.Forms;
 using DrinkShop.BLL.Tables;
 using DrinkShop.DTO.Tables;
-using DrinkShop.GUI.Helpers;
 
 namespace DrinkShop.GUI.Forms.Tables;
 
@@ -16,7 +15,6 @@ public partial class FrmBan : Form
     public FrmBan()
     {
         InitializeComponent();
-        FormTheme.Apply(this);
     }
 
     private void FrmBan_Load(object sender, EventArgs e)

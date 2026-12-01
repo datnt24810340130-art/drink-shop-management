@@ -1,5 +1,4 @@
 using DrinkShop.BLL;
-using DrinkShop.GUI.Helpers;
 
 namespace DrinkShop.GUI.Forms;
 
@@ -13,6 +12,5 @@ public partial class FrmDanhMuc : Form
     public FrmDanhMuc()
     {
         InitializeComponent();
-        FormTheme.Apply(this);
     }
 }
