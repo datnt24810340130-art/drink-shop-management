@@ -1,22 +1,20 @@
-namespace DrinkShop.DTO;
+using System;
 
-/// <summary>
-/// DTO đại diện cho hóa đơn bán hàng (Phụ trách: Nguyễn Trọng Hiếu)
-/// </summary>
+namespace DrinkShop.DTO.Transactions;
+
 public class HoaDonDTO
 {
     public int MaHoaDon { get; set; }
     public int MaBan { get; set; }
     public int MaNV { get; set; }
-    public DateTime NgayTao { get; set; } = DateTime.Now;
+    public DateTime NgayTao { get; set; }
     public decimal TongTien { get; set; }
-    public int GiamGia { get; set; }
+    public decimal GiamGia { get; set; }
     public decimal TienKhachDua { get; set; }
     public decimal TienThoi { get; set; }
-    public string? PhuongThucThanhToan { get; set; }
     public string TrangThai { get; set; } = "Chưa thanh toán";
 
-    // Thuộc tính phụ trợ hiển thị
-    public string? TenBan { get; set; }
-    public string? TenNhanVien { get; set; }
+    // Thuộc tính mở rộng để hiển thị tên lên bảng DataGridView (FrmHoaDon)
+    public string TenBan { get; set; } = string.Empty;
+    public string TenNhanVien { get; set; } = string.Empty;
 }
