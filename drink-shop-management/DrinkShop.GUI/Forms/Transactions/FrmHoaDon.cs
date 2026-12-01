@@ -220,6 +220,8 @@ public partial class FrmHoaDon : Form
         g.DrawString($"Tổng cộng: {tongGoc:N0} VNĐ", fontThuong, brush, left + 280, y); y += 22;
         g.DrawString($"Giảm giá ({_hoaDonDangChon.GiamGia}%): -{tienGiam:N0} VNĐ", fontThuong, brush, left + 280, y); y += 24;
         g.DrawString($"KHÁCH CẦN TRẢ: {thanhToan:N0} VNĐ", fontDam, brush, left + 280, y); y += 24;
+        g.DrawString($"Tiền khách đưa: {_hoaDonDangChon.TienKhachDua:N0} VNĐ", fontThuong, brush, left + 280, y); y += 22;
+        g.DrawString($"Tiền thừa trả lại: {_hoaDonDangChon.TienThoi:N0} VNĐ", fontThuong, brush, left + 280, y); y += 35;
 
         g.DrawString("Cảm ơn quý khách và hẹn gặp lại!", fontDam, brush, left + 120, y);
     }
