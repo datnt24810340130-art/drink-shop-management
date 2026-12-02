@@ -46,28 +46,26 @@ Tài liệu tổng hợp tình hình thực hiện và đánh giá chất lượ
 
 ## 3. Thành viên 3: Lê Tuấn Anh (Thực đơn & Báo cáo Thống kê)
 
-- **Nhánh kiểm tra:** `origin/feature/letuananh-review` (Commit: `6b316b9`)
+- **Nhánh kiểm tra mới nhất:** `origin/feature/letuananh` (Commit: `ec741a5` — *Implement category product and statistics forms*)
 - **Trạng thái Build:** Thành công (`0 Warning(s), 0 Error(s)`)
-- **Kết luận duyệt Merge:** **Chưa thể merge vào `main`** — Hiện mới có khung giao diện (`.Designer.cs`), chưa có code xử lý chức năng và còn một số lỗi giao diện/DB cần sửa.
+- **Kết luận duyệt Merge:** **ĐẠT YÊU CẦU — Sẵn sàng Merge vào `main`**
 
-### 3.1. Phần đã làm tốt
-- Kỷ luật Git tốt: Chỉ chỉnh sửa đúng 3 file thuộc phân hệ phụ trách (`FrmDanhMuc.Designer.cs`, `FrmSanPham.Designer.cs`, `FrmThongKe.Designer.cs`), không chạm nhầm vào file của thành viên khác hay file cấu hình chung.
-- Bố cục tổng thể 3 màn hình rõ ràng, hợp lý, đã dùng `lblTitle` cho tiêu đề Form.
+### 3.1. Các hạng mục đã hoàn thành tốt
+- **Kỷ luật Git tốt:** Chỉ chỉnh sửa đúng **13 file** thuộc phân hệ `Products` & `Reports` (`DTO`, `DAL`, `BLL`, `GUI`), không chạm nhầm vào file của thành viên khác hay các file cấu hình chung (`Program.cs`, `App.config`, `DrinkShop.GUI.csproj`, `Database/DrinkShopDB.sql`).
+- **Tương thích tốt với code của Hiếu:** Giữ nguyên `GetAllDanhMuc()` và `GetAllSanPham()` phục vụ màn hình POS (`FrmBanHang`); câu lệnh SQL trong `ThongKeDAL` tính `SUM(TongTien)` theo `TrangThai = N'Đã thanh toán'` khớp 100% với cách lưu hóa đơn của Hiếu.
+- **Hoàn thiện đầy đủ nghiệp vụ 3 màn hình:**
+  - `FrmDanhMuc`: Đầy đủ CRUD, tìm kiếm, xử lý ngoại lệ ràng buộc khóa ngoại khi xóa danh mục đang dùng.
+  - `FrmSanPham`: Đầy đủ CRUD, tìm kiếm, chọn & xem trước ảnh đồ uống (`PictureBox`), tự động giải phóng ảnh cũ tránh rò rỉ bộ nhớ.
+  - `FrmThongKe`: Hiển thị 3 thẻ KPI (Tổng doanh thu, Số hóa đơn, Giá trị trung bình hóa đơn), biểu đồ cột doanh thu theo ngày (vẽ bằng GDI+) và bảng Top 10 sản phẩm bán chạy.
 
-### 3.2. Các vấn đề BẮT BUỘC phải sửa & hoàn thiện trước khi Merge
+### 3.2. Các lỗi từ lần review trước (`feature/letuananh-review`) đã được khắc phục
+- [x] Kéo `main` mới nhất về và hoàn thiện đầy đủ code `DTO`, `DAL`, `BLL`, `GUI` cho cả 3 phân hệ.
+- [x] Xóa hoàn toàn trường thừa `SoLuongTon` khỏi `FrmSanPham` cho khớp `DrinkShopDB.sql`.
+- [x] Gán đủ thuộc tính `.Name = "..."` cho toàn bộ control, loại bỏ các hàm helper tùy chỉnh trong `.Designer.cs` để mở được Visual Studio Designer bình thường.
+- [x] Loại bỏ màu xanh teal hardcode cũ, chuyển sang nền sáng `WhiteSmoke` + thẻ `White` đồng bộ với giao diện mới của nhóm.
+- [x] Sửa dứt điểm lỗi bố cục bị cắt nút `btnLoc` trên `FrmThongKe` và tọa độ âm `btnThem`.
+- [x] Build Solution đạt `0 Warning(s), 0 Error(s)`.
 
-| Hạng mục | File liên quan | Vấn đề hiện tại | Cách khắc phục |
-| :--- | :--- | :--- | :--- |
-| **1. Thiếu toàn bộ code chức năng** | `FrmDanhMuc.cs`, `FrmSanPham.cs`, `FrmThongKe.cs`, `DanhMucDAL/BLL`, `SanPhamDAL/BLL`, `ThongKeDTO/DAL/BLL` | Mới đẩy 3 file `.Designer.cs`, chưa có logic CRUD, tìm kiếm, upload ảnh, thống kê và chưa gắn sự kiện cho nút bấm. | Kéo `main` mới nhất về để kế thừa sẵn `GetAllDanhMuc()` và `GetAllSanPham()` (Hiếu đã viết cho POS), rồi hoàn thiện đầy đủ DAL/BLL/GUI cho cả 3 màn hình. |
-| **2. Thừa trường `Số lượng tồn` (sai với DB)** | `FrmSanPham.Designer.cs` | Đang có ô nhập `txtSoLuongTon` (`lblSoLuongTon`) và cột `colSoLuongTon` ("Tồn kho") trên `dgvSanPham`, trong khi bảng `SanPham` trong `DrinkShopDB.sql` **không có cột `SoLuongTon`**. | Xóa `lblSoLuongTon`, `txtSoLuongTon` và cột `colSoLuongTon`. *(Bổ sung nút `btnChonAnh` + `PictureBox` xem trước ảnh đồ uống nếu có).* |
-| **3. Quên gán `.Name` cho control** | Cả 3 file `.Designer.cs` | Hầu hết control (`lblTitle`, `btnThem`, `btnSua`, `dgvDanhMuc`...) chưa được gán thuộc tính `.Name = "..."` trong `InitializeComponent()`. Lúc chạy `control.Name` bị rỗng `""`, khiến hàm `FormTheme.Apply()` sau này không nhận diện được và dễ lỗi Designer. | Gán đầy đủ `.Name = "..."` cho toàn bộ control trên cả 3 Form. |
-| **4. Chưa gỡ màu & gắn `SectionHeader`** | Cả 3 file `.Designer.cs` | Vẫn đang hardcode màu theo tông xanh teal cũ (`Color.FromArgb(44, 62, 80)`, `Color.FromArgb(26, 188, 156)`...) và chưa gắn `Tag = "SectionHeader"` cho các tiêu đề khu vực (`lblEditorTitle`, `lblDailyTitle`, `lblProductsTitle`). | Gỡ toàn bộ màu sắc thủ công về mặc định của WinForms (để trưởng nhóm đồng bộ bằng `FormTheme`) và gắn `Tag = "SectionHeader"` cho các nhãn tiêu đề khu vực. |
-| **5. Lỗi bố cục bị cắt/lẹm nút** | `FrmThongKe.Designer.cs`, `FrmDanhMuc.Designer.cs`, `FrmSanPham.Designer.cs` | - `FrmThongKe`: `pnlFilter.Height = 70` nhưng `btnLoc` ở `Y = 29`, cao `45` (`29 + 45 = 74 > 70`) nên **bị cắt đáy nút**.<br>- `FrmDanhMuc` & `FrmSanPham`: `btnThem` có `Location = new Point(-2, 8)` bị lẹm mép trái. | Tăng `pnlFilter.Height` (hoặc chỉnh `Location`/`Size` của `btnLoc` cho lọt gọn trong `pnlFilter`) và sửa `X` của `btnThem` từ `-2` thành `0` hoặc dương. |
-
-### 3.3. Checklist việc Tuấn Anh cần làm tiếp
-- [ ] Cập nhật code mới nhất từ `main` (`git pull origin main`) để nhận sẵn `GetAllDanhMuc()` và `GetAllSanPham()` (lưu ý **không đổi tên hoặc xóa** 2 hàm này vì `FrmBanHang` đang gọi).
-- [ ] Xóa `lblSoLuongTon`, `txtSoLuongTon`, cột `colSoLuongTon` khỏi `FrmSanPham.Designer.cs` cho khớp `DrinkShopDB.sql`.
-- [ ] Gán đủ thuộc tính `.Name = "..."` cho mọi control, gỡ toàn bộ màu hardcode về mặc định WinForms và gắn `Tag = "SectionHeader"` cho các nhãn tiêu đề khu vực.
-- [ ] Sửa lỗi bị cắt nút `btnLoc` trên `FrmThongKe` và tọa độ âm `(-2, 8)` của `btnThem` trên `FrmDanhMuc`/`FrmSanPham`.
-- [ ] Viết đầy đủ code xử lý chức năng cho `FrmDanhMuc`, `FrmSanPham`, `FrmThongKe` và các lớp `DTO`/`DAL`/`BLL` tương ứng (không thêm reference `DrinkShop.DAL` vào `DrinkShop.GUI.csproj`).
-- [ ] Build kiểm tra `0 Error(s)`, chạy test thực tế rồi commit & push lại lên nhánh `feature/letuananh-review`.
+### 3.3. Lưu ý nhỏ (không chặn Merge)
+- **Email cấu hình Git:** Commit `ec741a5` vẫn đang ghi email `letuanah9206@gmail.com` (chưa khớp tài khoản GitHub nên chưa hiện avatar ở mục Contributors). Nhắc Tuấn Anh chạy `git config --global user.email "<email_github>"` cho các commit về sau.
+- **Dọn Pull Request cũ:** Pull Request #1 trên GitHub đang mở từ nhánh cũ `feature/letuananh-review` (chưa có code chức năng) — cần đóng (**Close**) PR #1 cũ để tránh nhầm lẫn, và sử dụng nhánh mới `feature/letuananh` để gộp vào `main`.
