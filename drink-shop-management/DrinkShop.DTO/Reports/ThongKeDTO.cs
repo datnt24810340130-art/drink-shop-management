@@ -8,6 +8,8 @@ public class ThongKeDTO
     public DateTime Ngay { get; set; }
     public int SoLuongDon { get; set; }
     public decimal DoanhThu { get; set; }
+    public int TongSoHoaDon { get; set; }
+    public decimal GiaTriTrungBinhHoaDon { get; set; }
 
     public int MaSanPham { get; set; }
     public string TenSanPham { get; set; } = string.Empty;
