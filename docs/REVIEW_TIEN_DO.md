@@ -46,9 +46,9 @@ Tài liệu tổng hợp tình hình thực hiện và đánh giá chất lượ
 
 ## 3. Thành viên 3: Lê Tuấn Anh (Thực đơn & Báo cáo Thống kê)
 
-- **Nhánh kiểm tra mới nhất:** `origin/feature/letuananh` (Commit: `ec741a5` — *Implement category product and statistics forms*)
+- **Nhánh kiểm tra:** `origin/feature/letuananh` (Commit: `974dad3` — *Implement category product and statistics forms*)
 - **Trạng thái Build:** Thành công (`0 Warning(s), 0 Error(s)`)
-- **Kết luận duyệt Merge:** **ĐẠT YÊU CẦU — Sẵn sàng Merge vào `main`**
+- **Kết luận duyệt Merge:** **ĐÃ DUYỆT & MERGE VÀO `main`**
 
 ### 3.1. Các hạng mục đã hoàn thành tốt
 - **Kỷ luật Git tốt:** Chỉ chỉnh sửa đúng **13 file** thuộc phân hệ `Products` & `Reports` (`DTO`, `DAL`, `BLL`, `GUI`), không chạm nhầm vào file của thành viên khác hay các file cấu hình chung (`Program.cs`, `App.config`, `DrinkShop.GUI.csproj`, `Database/DrinkShopDB.sql`).
@@ -58,14 +58,11 @@ Tài liệu tổng hợp tình hình thực hiện và đánh giá chất lượ
   - `FrmSanPham`: Đầy đủ CRUD, tìm kiếm, chọn & xem trước ảnh đồ uống (`PictureBox`), tự động giải phóng ảnh cũ tránh rò rỉ bộ nhớ.
   - `FrmThongKe`: Hiển thị 3 thẻ KPI (Tổng doanh thu, Số hóa đơn, Giá trị trung bình hóa đơn), biểu đồ cột doanh thu theo ngày (vẽ bằng GDI+) và bảng Top 10 sản phẩm bán chạy.
 
-### 3.2. Các lỗi từ lần review trước (`feature/letuananh-review`) đã được khắc phục
+### 3.2. Các hạng mục đã khắc phục trước khi Merge
 - [x] Kéo `main` mới nhất về và hoàn thiện đầy đủ code `DTO`, `DAL`, `BLL`, `GUI` cho cả 3 phân hệ.
 - [x] Xóa hoàn toàn trường thừa `SoLuongTon` khỏi `FrmSanPham` cho khớp `DrinkShopDB.sql`.
 - [x] Gán đủ thuộc tính `.Name = "..."` cho toàn bộ control, loại bỏ các hàm helper tùy chỉnh trong `.Designer.cs` để mở được Visual Studio Designer bình thường.
 - [x] Loại bỏ màu xanh teal hardcode cũ, chuyển sang nền sáng `WhiteSmoke` + thẻ `White` đồng bộ với giao diện mới của nhóm.
 - [x] Sửa dứt điểm lỗi bố cục bị cắt nút `btnLoc` trên `FrmThongKe` và tọa độ âm `btnThem`.
-- [x] Build Solution đạt `0 Warning(s), 0 Error(s)`.
-
-### 3.3. Lưu ý nhỏ (không chặn Merge)
-- **Email cấu hình Git:** Commit `ec741a5` vẫn đang ghi email `letuanah9206@gmail.com` (chưa khớp tài khoản GitHub nên chưa hiện avatar ở mục Contributors). Nhắc Tuấn Anh chạy `git config --global user.email "<email_github>"` cho các commit về sau.
-- **Dọn Pull Request cũ:** Pull Request #1 trên GitHub đang mở từ nhánh cũ `feature/letuananh-review` (chưa có code chức năng) — cần đóng (**Close**) PR #1 cũ để tránh nhầm lẫn, và sử dụng nhánh mới `feature/letuananh` để gộp vào `main`.
+- [x] Sửa lại đúng email GitHub (`letuananh9206@gmail.com`) và xóa nhánh cũ thừa `feature/letuananh-review`.
+- [x] Build tổng hợp toàn dự án (3/3 thành viên) đạt `0 Warning(s), 0 Error(s)`.
