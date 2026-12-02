@@ -156,4 +156,19 @@ public partial class FrmMain : Form
             Controls.Add(titleLabel);
         }
     }
+
+    private void lblBrand_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblCurrentTitle_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label1_Click(object sender, EventArgs e)
+    {
+
+    }
 }
