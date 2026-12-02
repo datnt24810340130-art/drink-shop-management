@@ -25,50 +25,49 @@ Tài liệu tổng hợp tình hình thực hiện và đánh giá chất lượ
 
 ## 2. Thành viên 2: Nguyễn Trọng Hiếu (Quản lý Bàn, POS Bán hàng & Hóa đơn)
 
-- **Nhánh kiểm tra:** `origin/feature/pos-tables-hieu` (Commit: `6045888`)
+- **Nhánh kiểm tra:** `origin/feature/pos-tables-hieu` (Commit: `9a2d2c2`)
 - **Trạng thái Build:** Thành công (`0 Warning(s), 0 Error(s)`)
-- **Kết luận duyệt Merge:** **Chưa thể merge vào `main`** — Cần sửa các lỗi bên dưới trước.
+- **Kết luận duyệt Merge:** **ĐÃ DUYỆT & MERGE VÀO `main`**
 
-### 2.1. Phần đã hoàn thành tốt
+### 2.1. Các hạng mục đã hoàn thành
 - Hoàn thiện đầy đủ 3 màn hình được giao: `FrmBan`, `FrmBanHang` (POS), `FrmHoaDon` (lọc theo ngày, xem chi tiết, in phiếu tính tiền).
 - Hoàn thiện các lớp `BanDTO`, `HoaDonDTO`, `ChiTietHoaDonDTO`, `BanDAL`, `HoaDonDAL`, `BanBLL`, `HoaDonBLL`.
-- Áp dụng `SqlTransaction` đúng cho các nghiệp vụ quan trọng: Lưu order, Thanh toán, Chuyển bàn, Gộp bàn.
-- Đã chủ động thêm `FormTheme.cs` để đồng bộ giao diện.
+- Áp dụng `SqlTransaction` chuẩn cho các nghiệp vụ quan trọng: Lưu order, Thanh toán, Chuyển bàn, Gộp bàn.
+- Hỗ trợ sẵn `GetAllDanhMuc()` và `GetAllSanPham()` trong `DanhMucDAL/BLL` và `SanPhamDAL/BLL` để POS load thực đơn (Tuấn Anh kế thừa dùng lại).
 
-### 2.2. Các lỗi BẮT BUỘC phải sửa trước khi Merge
-
-#### Sửa sai các file hệ thống & cấu hình chung
-| File | Vấn đề Hiếu đã sửa | Cách khắc phục |
-| :--- | :--- | :--- |
-| `DrinkShop.GUI/Program.cs` | Đổi `Application.Run(new FrmLogin());` thành `FrmMain()`, làm **mất màn hình đăng nhập** và `UserSession.MaNV` bị bằng `0`. | Khôi phục lại `Application.Run(new FrmLogin());`. |
-| `DrinkShop.GUI/App.config` | Đổi `Server=localhost` thành `Server=localhost\SQLEXPRESS` theo máy cá nhân. | Giữ nguyên `App.config` của `main` (hoặc không commit file cấu hình máy cá nhân). |
-| `DrinkShop.GUI/DrinkShop.GUI.csproj` | Thêm tham chiếu trực tiếp `DrinkShop.DAL` vào `DrinkShop.GUI`. | Xóa dòng `<ProjectReference Include="..\DrinkShop.DAL\DrinkShop.DAL.csproj" />` để đảm bảo đúng kiến trúc 3 lớp (GUI chỉ gọi BLL và DTO). |
-| `Database/DrinkShopDB.sql` | Tự thêm tạo user `drinkshop` (thiếu quyền) và chèn sẵn quyền `'Quản trị viên'`, `'Thu ngân'`, mật khẩu `'123456'`. | Hoàn tác file `DrinkShopDB.sql` về giống nhánh `main` vì dữ liệu mẫu chuẩn (`Admin`/`Cashier`, `admin123`) đã nằm trong `SampleData.sql`. |
-
-#### Bug logic nghiêm trọng: Lệch cách tính `GiamGia` & `TongTien`
-- **Hiện trạng:**
-  - Trong `HoaDonBLL.ThanhToan()` và `HoaDonDAL.ThanhToanHoaDon()`: `GiamGia` đang lưu **số tiền được giảm (VNĐ)** (ví dụ `10.000`), còn `TongTien` lưu **tiền sau khi đã trừ giảm giá** (ví dụ `90.000`).
-  - Trong `FrmHoaDon.cs`: Cột `GiamGia` trên bảng đặt tiêu đề là `"Giảm giá (%)"`, và hàm in hóa đơn (`printDocHoaDon_PrintPage`) lại tính:
-    `decimal thanhToan = _hoaDonDangChon.TongTien * (100 - _hoaDonDangChon.GiamGia) / 100m;`
-  - **Hậu quả:** Với đơn `100.000đ` giảm `10%`, khi in hóa đơn sẽ tính `90000 * (100 - 10000) / 100` → **ra số tiền âm (`-8.910.000 VNĐ`)**.
-- **Cách khắc phục:** Thống nhất một quy ước duy nhất khớp với cột `GiamGia INT` trong `DrinkShopDB.sql` (nên lưu `GiamGia` là **phần trăm %** 0–100 và đồng nhất công thức ở cả `HoaDonBLL`, `HoaDonDAL` và `FrmHoaDon`).
-
-### 2.3. Các điểm cần lưu ý & đồng bộ với nhóm
-- Hiếu đã thêm `GetAllDanhMuc()` và `GetAllSanPham()` vào `DanhMucDAL/BLL` và `SanPhamDAL/BLL` (phần của **Lê Tuấn Anh**) để POS load thực đơn — cần báo Tuấn Anh biết để tránh viết trùng.
-- Hiếu đã gắn `FormTheme.Apply(this);` vào `FrmNhanVien.cs`, `FrmDanhMuc.cs`, `FrmSanPham.cs`, `FrmThongKe.cs` — cần thống nhất cả nhóm sử dụng chung.
-- Hiếu đổi `namespace` sang `DrinkShop.DTO.Tables`, `DrinkShop.BLL.Transactions`,... khác với quy ước namespace chung của các module còn lại.
-
-### 2.4. Checklist việc Hiếu cần làm ngay
-- [ ] Hoàn tác `DrinkShop.GUI/Program.cs` về chạy `FrmLogin()`.
-- [ ] Hoàn tác `DrinkShop.GUI/App.config` và `DrinkShop.GUI/DrinkShop.GUI.csproj` (bỏ reference tới `DrinkShop.DAL`).
-- [ ] Hoàn tác `Database/DrinkShopDB.sql` về bản gốc trên `main`.
-- [ ] Sửa lại logic `GiamGia` và `TongTien` cho khớp giữa `HoaDonBLL.cs`, `HoaDonDAL.cs` và `FrmHoaDon.cs` (đặc biệt là công thức in hóa đơn).
-- [ ] Test lại toàn bộ luồng: Đăng nhập → Chọn bàn → Lưu order → Thanh toán có giảm giá → Vào `FrmHoaDon` kiểm tra bảng và bấm In hóa đơn.
-- [ ] Commit & push lại lên nhánh `feature/pos-tables-hieu`.
+### 2.2. Các lỗi đã khắc phục trước khi Merge
+- [x] Khôi phục `DrinkShop.GUI/Program.cs` về khởi chạy `FrmLogin()`.
+- [x] Xóa tham chiếu `DrinkShop.DAL` khỏi `DrinkShop.GUI/DrinkShop.GUI.csproj` (đảm bảo đúng kiến trúc 3 lớp).
+- [x] Hoàn tác `Database/DrinkShopDB.sql` về bản chuẩn trên `main`.
+- [x] Gỡ toàn bộ màu hardcode trên `FrmBan`, `FrmBanHang`, `FrmHoaDon`, đặt chuẩn `lblTitle` và `Tag = "SectionHeader"` để sẵn sàng đồng bộ theme chung.
+- [x] Sửa dứt điểm bug logic `GiamGia` (kiểu `int` lưu `%`) và công thức in hóa đơn trên `HoaDonDTO`, `HoaDonDAL`, `HoaDonBLL`, `FrmHoaDon` (đã bổ sung đủ 2 dòng in tiền khách đưa & tiền thừa).
 
 ---
 
 ## 3. Thành viên 3: Lê Tuấn Anh (Thực đơn & Báo cáo Thống kê)
 
-- **Phạm vi phụ trách:** `DanhMuc`, `SanPham` (`FrmDanhMuc`, `FrmSanPham`) và `ThongKe` (`FrmThongKe`).
-- **Trạng thái:** **Chờ review sau** (khi thành viên đẩy code lên nhánh riêng).
+- **Nhánh kiểm tra:** `origin/feature/letuananh-review` (Commit: `6b316b9`)
+- **Trạng thái Build:** Thành công (`0 Warning(s), 0 Error(s)`)
+- **Kết luận duyệt Merge:** **Chưa thể merge vào `main`** — Hiện mới có khung giao diện (`.Designer.cs`), chưa có code xử lý chức năng và còn một số lỗi giao diện/DB cần sửa.
+
+### 3.1. Phần đã làm tốt
+- Kỷ luật Git tốt: Chỉ chỉnh sửa đúng 3 file thuộc phân hệ phụ trách (`FrmDanhMuc.Designer.cs`, `FrmSanPham.Designer.cs`, `FrmThongKe.Designer.cs`), không chạm nhầm vào file của thành viên khác hay file cấu hình chung.
+- Bố cục tổng thể 3 màn hình rõ ràng, hợp lý, đã dùng `lblTitle` cho tiêu đề Form.
+
+### 3.2. Các vấn đề BẮT BUỘC phải sửa & hoàn thiện trước khi Merge
+
+| Hạng mục | File liên quan | Vấn đề hiện tại | Cách khắc phục |
+| :--- | :--- | :--- | :--- |
+| **1. Thiếu toàn bộ code chức năng** | `FrmDanhMuc.cs`, `FrmSanPham.cs`, `FrmThongKe.cs`, `DanhMucDAL/BLL`, `SanPhamDAL/BLL`, `ThongKeDTO/DAL/BLL` | Mới đẩy 3 file `.Designer.cs`, chưa có logic CRUD, tìm kiếm, upload ảnh, thống kê và chưa gắn sự kiện cho nút bấm. | Kéo `main` mới nhất về để kế thừa sẵn `GetAllDanhMuc()` và `GetAllSanPham()` (Hiếu đã viết cho POS), rồi hoàn thiện đầy đủ DAL/BLL/GUI cho cả 3 màn hình. |
+| **2. Thừa trường `Số lượng tồn` (sai với DB)** | `FrmSanPham.Designer.cs` | Đang có ô nhập `txtSoLuongTon` (`lblSoLuongTon`) và cột `colSoLuongTon` ("Tồn kho") trên `dgvSanPham`, trong khi bảng `SanPham` trong `DrinkShopDB.sql` **không có cột `SoLuongTon`**. | Xóa `lblSoLuongTon`, `txtSoLuongTon` và cột `colSoLuongTon`. *(Bổ sung nút `btnChonAnh` + `PictureBox` xem trước ảnh đồ uống nếu có).* |
+| **3. Quên gán `.Name` cho control** | Cả 3 file `.Designer.cs` | Hầu hết control (`lblTitle`, `btnThem`, `btnSua`, `dgvDanhMuc`...) chưa được gán thuộc tính `.Name = "..."` trong `InitializeComponent()`. Lúc chạy `control.Name` bị rỗng `""`, khiến hàm `FormTheme.Apply()` sau này không nhận diện được và dễ lỗi Designer. | Gán đầy đủ `.Name = "..."` cho toàn bộ control trên cả 3 Form. |
+| **4. Chưa gỡ màu & gắn `SectionHeader`** | Cả 3 file `.Designer.cs` | Vẫn đang hardcode màu theo tông xanh teal cũ (`Color.FromArgb(44, 62, 80)`, `Color.FromArgb(26, 188, 156)`...) và chưa gắn `Tag = "SectionHeader"` cho các tiêu đề khu vực (`lblEditorTitle`, `lblDailyTitle`, `lblProductsTitle`). | Gỡ toàn bộ màu sắc thủ công về mặc định của WinForms (để trưởng nhóm đồng bộ bằng `FormTheme`) và gắn `Tag = "SectionHeader"` cho các nhãn tiêu đề khu vực. |
+| **5. Lỗi bố cục bị cắt/lẹm nút** | `FrmThongKe.Designer.cs`, `FrmDanhMuc.Designer.cs`, `FrmSanPham.Designer.cs` | - `FrmThongKe`: `pnlFilter.Height = 70` nhưng `btnLoc` ở `Y = 29`, cao `45` (`29 + 45 = 74 > 70`) nên **bị cắt đáy nút**.<br>- `FrmDanhMuc` & `FrmSanPham`: `btnThem` có `Location = new Point(-2, 8)` bị lẹm mép trái. | Tăng `pnlFilter.Height` (hoặc chỉnh `Location`/`Size` của `btnLoc` cho lọt gọn trong `pnlFilter`) và sửa `X` của `btnThem` từ `-2` thành `0` hoặc dương. |
+
+### 3.3. Checklist việc Tuấn Anh cần làm tiếp
+- [ ] Cập nhật code mới nhất từ `main` (`git pull origin main`) để nhận sẵn `GetAllDanhMuc()` và `GetAllSanPham()` (lưu ý **không đổi tên hoặc xóa** 2 hàm này vì `FrmBanHang` đang gọi).
+- [ ] Xóa `lblSoLuongTon`, `txtSoLuongTon`, cột `colSoLuongTon` khỏi `FrmSanPham.Designer.cs` cho khớp `DrinkShopDB.sql`.
+- [ ] Gán đủ thuộc tính `.Name = "..."` cho mọi control, gỡ toàn bộ màu hardcode về mặc định WinForms và gắn `Tag = "SectionHeader"` cho các nhãn tiêu đề khu vực.
+- [ ] Sửa lỗi bị cắt nút `btnLoc` trên `FrmThongKe` và tọa độ âm `(-2, 8)` của `btnThem` trên `FrmDanhMuc`/`FrmSanPham`.
+- [ ] Viết đầy đủ code xử lý chức năng cho `FrmDanhMuc`, `FrmSanPham`, `FrmThongKe` và các lớp `DTO`/`DAL`/`BLL` tương ứng (không thêm reference `DrinkShop.DAL` vào `DrinkShop.GUI.csproj`).
+- [ ] Build kiểm tra `0 Error(s)`, chạy test thực tế rồi commit & push lại lên nhánh `feature/letuananh-review`.
