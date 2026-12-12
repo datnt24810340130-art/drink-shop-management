@@ -28,14 +28,15 @@ namespace DrinkShop.GUI.Forms
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmLogin));
             lblBrand = new Label();
             grpLogin = new GroupBox();
-            lblSubtitle = new Label();
-            txtUsername = new TextBox();
-            lblUsername = new Label();
-            lblPassword = new Label();
-            txtPassword = new TextBox();
             chkShowPassword = new CheckBox();
+            txtPassword = new TextBox();
+            lblPassword = new Label();
+            lblUsername = new Label();
+            txtUsername = new TextBox();
+            lblSubtitle = new Label();
             lblError = new Label();
             btnLogin = new Button();
             button2 = new Button();
@@ -46,6 +47,7 @@ namespace DrinkShop.GUI.Forms
             // lblBrand
             // 
             lblBrand.AutoSize = true;
+            lblBrand.BackColor = Color.Transparent;
             lblBrand.Font = new Font("Segoe UI", 15F);
             lblBrand.ForeColor = Color.Black;
             lblBrand.Location = new Point(69, 21);
@@ -57,70 +59,21 @@ namespace DrinkShop.GUI.Forms
             // 
             // grpLogin
             // 
+            grpLogin.BackColor = Color.Transparent;
             grpLogin.Controls.Add(chkShowPassword);
             grpLogin.Controls.Add(txtPassword);
             grpLogin.Controls.Add(lblPassword);
             grpLogin.Controls.Add(lblUsername);
             grpLogin.Controls.Add(txtUsername);
             grpLogin.Location = new Point(30, 128);
-            grpLogin.Margin = new Padding(1, 1, 1, 1);
+            grpLogin.Margin = new Padding(1);
             grpLogin.Name = "grpLogin";
-            grpLogin.Padding = new Padding(1, 1, 1, 1);
+            grpLogin.Padding = new Padding(1);
             grpLogin.Size = new Size(422, 176);
             grpLogin.TabIndex = 1;
             grpLogin.TabStop = false;
             grpLogin.Text = "Thông tin đăng nhập";
             grpLogin.Enter += groupBox1_Enter;
-            // 
-            // lblSubtitle
-            // 
-            lblSubtitle.AutoSize = true;
-            lblSubtitle.Font = new Font("Segoe UI", 9F);
-            lblSubtitle.ForeColor = Color.DimGray;
-            lblSubtitle.Location = new Point(88, 76);
-            lblSubtitle.Name = "lblSubtitle";
-            lblSubtitle.Size = new Size(246, 20);
-            lblSubtitle.TabIndex = 2;
-            lblSubtitle.Text = "Phần mềm Quản lý Quán nước - LTA";
-            // 
-            // txtUsername
-            // 
-            txtUsername.BorderStyle = BorderStyle.FixedSingle;
-            txtUsername.Location = new Point(136, 42);
-            txtUsername.Name = "txtUsername";
-            txtUsername.PlaceholderText = "Nhập tên đăng nhập";
-            txtUsername.Size = new Size(268, 29);
-            txtUsername.TabIndex = 0;
-            txtUsername.TextChanged += txtUsername_TextChanged;
-            // 
-            // lblUsername
-            // 
-            lblUsername.AutoSize = true;
-            lblUsername.Location = new Point(4, 50);
-            lblUsername.Name = "lblUsername";
-            lblUsername.Size = new Size(89, 21);
-            lblUsername.TabIndex = 3;
-            lblUsername.Text = "Đăng nhập:";
-            // 
-            // lblPassword
-            // 
-            lblPassword.AutoSize = true;
-            lblPassword.Location = new Point(4, 101);
-            lblPassword.Name = "lblPassword";
-            lblPassword.Size = new Size(78, 21);
-            lblPassword.TabIndex = 4;
-            lblPassword.Text = "Mật khẩu:";
-            // 
-            // txtPassword
-            // 
-            txtPassword.BackColor = Color.White;
-            txtPassword.BorderStyle = BorderStyle.FixedSingle;
-            txtPassword.Location = new Point(136, 93);
-            txtPassword.Name = "txtPassword";
-            txtPassword.PlaceholderText = "Nhập mật khẩu";
-            txtPassword.Size = new Size(268, 29);
-            txtPassword.TabIndex = 5;
-            txtPassword.UseSystemPasswordChar = true;
             // 
             // chkShowPassword
             // 
@@ -135,8 +88,62 @@ namespace DrinkShop.GUI.Forms
             chkShowPassword.UseVisualStyleBackColor = true;
             chkShowPassword.CheckedChanged += ChkShowPassword_CheckedChanged;
             // 
+            // txtPassword
+            // 
+            txtPassword.BackColor = Color.White;
+            txtPassword.BorderStyle = BorderStyle.FixedSingle;
+            txtPassword.Location = new Point(136, 93);
+            txtPassword.Name = "txtPassword";
+            txtPassword.PlaceholderText = "Nhập mật khẩu";
+            txtPassword.Size = new Size(268, 29);
+            txtPassword.TabIndex = 5;
+            txtPassword.UseSystemPasswordChar = true;
+            // 
+            // lblPassword
+            // 
+            lblPassword.AutoSize = true;
+            lblPassword.BackColor = Color.Transparent;
+            lblPassword.Location = new Point(4, 101);
+            lblPassword.Name = "lblPassword";
+            lblPassword.Size = new Size(78, 21);
+            lblPassword.TabIndex = 4;
+            lblPassword.Text = "Mật khẩu:";
+            // 
+            // lblUsername
+            // 
+            lblUsername.AutoSize = true;
+            lblUsername.BackColor = Color.Transparent;
+            lblUsername.Location = new Point(4, 50);
+            lblUsername.Name = "lblUsername";
+            lblUsername.Size = new Size(89, 21);
+            lblUsername.TabIndex = 3;
+            lblUsername.Text = "Đăng nhập:";
+            // 
+            // txtUsername
+            // 
+            txtUsername.BorderStyle = BorderStyle.FixedSingle;
+            txtUsername.Location = new Point(136, 42);
+            txtUsername.Name = "txtUsername";
+            txtUsername.PlaceholderText = "Nhập tên đăng nhập";
+            txtUsername.Size = new Size(268, 29);
+            txtUsername.TabIndex = 0;
+            txtUsername.TextChanged += txtUsername_TextChanged;
+            // 
+            // lblSubtitle
+            // 
+            lblSubtitle.AutoSize = true;
+            lblSubtitle.BackColor = Color.Transparent;
+            lblSubtitle.Font = new Font("Segoe UI", 9F);
+            lblSubtitle.ForeColor = Color.DimGray;
+            lblSubtitle.Location = new Point(88, 76);
+            lblSubtitle.Name = "lblSubtitle";
+            lblSubtitle.Size = new Size(246, 20);
+            lblSubtitle.TabIndex = 2;
+            lblSubtitle.Text = "Phần mềm Quản lý Quán nước - LTA";
+            // 
             // lblError
             // 
+            lblError.BackColor = Color.Transparent;
             lblError.Font = new Font("Segoe UI", 9F);
             lblError.ForeColor = Color.Red;
             lblError.Location = new Point(23, 305);
@@ -187,8 +194,10 @@ namespace DrinkShop.GUI.Forms
             AutoScaleDimensions = new SizeF(9F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
+            BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
+            BackgroundImageLayout = ImageLayout.Zoom;
             CancelButton = btnLogin;
-            ClientSize = new Size(482, 453);
+            ClientSize = new Size(483, 452);
             Controls.Add(lblError);
             Controls.Add(btnExit);
             Controls.Add(button2);
@@ -196,6 +205,7 @@ namespace DrinkShop.GUI.Forms
             Controls.Add(lblSubtitle);
             Controls.Add(grpLogin);
             Controls.Add(lblBrand);
+            DoubleBuffered = true;
             Font = new Font("Segoe UI", 9.5F);
             ForeColor = Color.Black;
             FormBorderStyle = FormBorderStyle.FixedSingle;

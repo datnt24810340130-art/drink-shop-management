@@ -17,9 +17,10 @@ Tài liệu tổng hợp tình hình thực hiện và đánh giá chất lượ
    - `SampleData.sql`: Nạp quyền (`Admin`, `Cashier`), tài khoản mẫu (`admin`/`admin123`, `cashier01`/`123456`), 6 danh mục, 15 sản phẩm và 10 bàn mẫu.
    - Tài liệu DB & sơ đồ quan hệ: `DrinkShop-Database-README.md`, `ERD.png`.
 3. **Tầng kết nối lõi:** Xây dựng `DatabaseHelper.cs` (dùng ADO.NET, `SqlParameter` chống SQL Injection) và cấu hình `App.config`.
-4. **Phân hệ Đăng nhập & Phiên làm việc:** `TaiKhoanDTO`, `QuyenDTO`, `TaiKhoanDAL`, `TaiKhoanBLL`, `UserSession.cs`, `FrmLogin`.
-5. **Khung giao diện chính (`FrmMain` & `FormHelper.cs`):** Sidebar điều hướng, Header hiển thị thời gian thực & người dùng đăng nhập, phân quyền ẩn/hiện menu theo vai trò, nhúng Form con vào Panel nội dung.
-6. **Phân hệ Quản lý Nhân viên (`FrmNhanVien`):** CRUD đầy đủ, dùng `SqlTransaction` khi thêm nhân viên + tài khoản, tìm kiếm thời gian thực, khóa/mở khóa tài khoản và validate dữ liệu.
+4. **Phân hệ Đăng nhập & Phiên làm việc:** `TaiKhoanDTO`, `QuyenDTO`, `TaiKhoanDAL`, `TaiKhoanBLL`, `UserSession.cs`, `FrmLogin` (tích hợp ảnh nền sáng màu nước trực tiếp trong `FrmLogin.resx`, các nhãn nền trong suốt rõ nét).
+5. **Khung giao diện chính (`FrmMain` & `FormHelper.cs`):** Sidebar điều hướng, Header hiển thị thời gian thực & người dùng đăng nhập, phân quyền ẩn/hiện menu theo vai trò, nhúng Form con vào Panel nội dung và cấu hình `ForceDesignerDpiUnaware` đồng bộ tỷ lệ hiển thị.
+6. **Màn hình Tổng quan Dashboard (`FrmDashboard`):** Thiết kế bằng Visual Studio Designer đồng bộ bảng màu sáng với Hiếu và Tuấn Anh (`WhiteSmoke` + thẻ `White` + 3 màu trạng thái bàn của `FrmBanHang`), liên kết 4 lớp BLL (`ThongKeBLL`, `HoaDonBLL`, `BanBLL`, `SanPhamBLL`) hiển thị 4 thẻ KPI hôm nay, sơ đồ bàn trực quan (bấm mở nhanh `FrmBanHang`), bảng 10 hóa đơn gần nhất và nút `Bán hàng` / `Làm mới`.
+7. **Phân hệ Quản lý Nhân viên (`FrmNhanVien`):** CRUD đầy đủ, dùng `SqlTransaction` khi thêm nhân viên + tài khoản, tìm kiếm thời gian thực, khóa/mở khóa tài khoản và validate dữ liệu.
 
 ---
 

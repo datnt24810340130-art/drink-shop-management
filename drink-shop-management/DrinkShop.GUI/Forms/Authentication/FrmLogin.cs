@@ -81,4 +81,9 @@ public partial class FrmLogin : Form
     {
 
     }
+
+    private void lblError_Click(object sender, EventArgs e)
+    {
+
+    }
 }
