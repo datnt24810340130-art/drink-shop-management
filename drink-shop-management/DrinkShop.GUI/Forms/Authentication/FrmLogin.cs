@@ -18,12 +18,6 @@ public partial class FrmLogin : Form
         txtUsername.Focus();
     }
 
-    private void Card_Paint(object? sender, PaintEventArgs e)
-    {
-        using var pen = new Pen(Color.FromArgb(70, 88, 104));
-        e.Graphics.DrawRectangle(pen, 0, 0, card.Width - 1, card.Height - 1);
-    }
-
     private void ChkShowPassword_CheckedChanged(object? sender, EventArgs e)
     {
         txtPassword.UseSystemPasswordChar = !chkShowPassword.Checked;

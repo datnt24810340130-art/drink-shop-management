@@ -63,7 +63,7 @@ partial class FrmMain
         // 
         // pnlSidebar
         // 
-        pnlSidebar.BackColor = Color.FromArgb(30, 39, 44);
+        pnlSidebar.BackColor = Color.White;
         pnlSidebar.Controls.Add(menuPanel);
         pnlSidebar.Controls.Add(pnlSeparator);
         pnlSidebar.Controls.Add(lblBrand);
@@ -77,8 +77,8 @@ partial class FrmMain
         // lblBrand
         // 
         lblBrand.Dock = DockStyle.Top;
-        lblBrand.Font = new Font("Segoe UI Semibold", 17F, FontStyle.Bold);
-        lblBrand.ForeColor = Color.White;
+        lblBrand.Font = new Font("Segoe UI", 16F, FontStyle.Bold);
+        lblBrand.ForeColor = Color.Black;
         lblBrand.Location = new Point(12, 12);
         lblBrand.Name = "lblBrand";
         lblBrand.Size = new Size(221, 68);
@@ -88,7 +88,7 @@ partial class FrmMain
         // 
         // pnlSeparator
         // 
-        pnlSeparator.BackColor = Color.FromArgb(65, 81, 94);
+        pnlSeparator.BackColor = Color.LightGray;
         pnlSeparator.Dock = DockStyle.Top;
         pnlSeparator.Location = new Point(12, 80);
         pnlSeparator.Name = "pnlSeparator";
@@ -98,7 +98,7 @@ partial class FrmMain
         // menuPanel
         // 
         menuPanel.AutoScroll = true;
-        menuPanel.BackColor = Color.FromArgb(30, 39, 44);
+        menuPanel.BackColor = Color.White;
         menuPanel.Controls.Add(btnDashboard);
         menuPanel.Controls.Add(btnBanHang);
         menuPanel.Controls.Add(btnBan);
@@ -119,12 +119,12 @@ partial class FrmMain
         // 
         // btnDashboard
         // 
-        btnDashboard.BackColor = Color.FromArgb(30, 39, 44);
+        btnDashboard.BackColor = Color.White;
         btnDashboard.Cursor = Cursors.Hand;
         btnDashboard.FlatAppearance.BorderSize = 0;
         btnDashboard.FlatStyle = FlatStyle.Flat;
         btnDashboard.Font = new Font("Segoe UI", 9.5F);
-        btnDashboard.ForeColor = Color.FromArgb(218, 226, 232);
+        btnDashboard.ForeColor = Color.FromArgb(30, 30, 30);
         btnDashboard.Location = new Point(0, 19);
         btnDashboard.Margin = new Padding(0, 3, 0, 3);
         btnDashboard.Name = "btnDashboard";
@@ -138,12 +138,12 @@ partial class FrmMain
         // 
         // btnBanHang
         // 
-        btnBanHang.BackColor = Color.FromArgb(30, 39, 44);
+        btnBanHang.BackColor = Color.White;
         btnBanHang.Cursor = Cursors.Hand;
         btnBanHang.FlatAppearance.BorderSize = 0;
         btnBanHang.FlatStyle = FlatStyle.Flat;
         btnBanHang.Font = new Font("Segoe UI", 9.5F);
-        btnBanHang.ForeColor = Color.FromArgb(218, 226, 232);
+        btnBanHang.ForeColor = Color.FromArgb(30, 30, 30);
         btnBanHang.Location = new Point(0, 68);
         btnBanHang.Margin = new Padding(0, 3, 0, 3);
         btnBanHang.Name = "btnBanHang";
@@ -157,12 +157,12 @@ partial class FrmMain
         // 
         // btnBan
         // 
-        btnBan.BackColor = Color.FromArgb(30, 39, 44);
+        btnBan.BackColor = Color.White;
         btnBan.Cursor = Cursors.Hand;
         btnBan.FlatAppearance.BorderSize = 0;
         btnBan.FlatStyle = FlatStyle.Flat;
         btnBan.Font = new Font("Segoe UI", 9.5F);
-        btnBan.ForeColor = Color.FromArgb(218, 226, 232);
+        btnBan.ForeColor = Color.FromArgb(30, 30, 30);
         btnBan.Location = new Point(0, 117);
         btnBan.Margin = new Padding(0, 3, 0, 3);
         btnBan.Name = "btnBan";
@@ -176,12 +176,12 @@ partial class FrmMain
         // 
         // btnSanPham
         // 
-        btnSanPham.BackColor = Color.FromArgb(30, 39, 44);
+        btnSanPham.BackColor = Color.White;
         btnSanPham.Cursor = Cursors.Hand;
         btnSanPham.FlatAppearance.BorderSize = 0;
         btnSanPham.FlatStyle = FlatStyle.Flat;
         btnSanPham.Font = new Font("Segoe UI", 9.5F);
-        btnSanPham.ForeColor = Color.FromArgb(218, 226, 232);
+        btnSanPham.ForeColor = Color.FromArgb(30, 30, 30);
         btnSanPham.Location = new Point(0, 166);
         btnSanPham.Margin = new Padding(0, 3, 0, 3);
         btnSanPham.Name = "btnSanPham";
@@ -195,12 +195,12 @@ partial class FrmMain
         // 
         // btnDanhMuc
         // 
-        btnDanhMuc.BackColor = Color.FromArgb(30, 39, 44);
+        btnDanhMuc.BackColor = Color.White;
         btnDanhMuc.Cursor = Cursors.Hand;
         btnDanhMuc.FlatAppearance.BorderSize = 0;
         btnDanhMuc.FlatStyle = FlatStyle.Flat;
         btnDanhMuc.Font = new Font("Segoe UI", 9.5F);
-        btnDanhMuc.ForeColor = Color.FromArgb(218, 226, 232);
+        btnDanhMuc.ForeColor = Color.FromArgb(30, 30, 30);
         btnDanhMuc.Location = new Point(0, 215);
         btnDanhMuc.Margin = new Padding(0, 3, 0, 3);
         btnDanhMuc.Name = "btnDanhMuc";
@@ -214,12 +214,12 @@ partial class FrmMain
         // 
         // btnHoaDon
         // 
-        btnHoaDon.BackColor = Color.FromArgb(30, 39, 44);
+        btnHoaDon.BackColor = Color.White;
         btnHoaDon.Cursor = Cursors.Hand;
         btnHoaDon.FlatAppearance.BorderSize = 0;
         btnHoaDon.FlatStyle = FlatStyle.Flat;
         btnHoaDon.Font = new Font("Segoe UI", 9.5F);
-        btnHoaDon.ForeColor = Color.FromArgb(218, 226, 232);
+        btnHoaDon.ForeColor = Color.FromArgb(30, 30, 30);
         btnHoaDon.Location = new Point(0, 264);
         btnHoaDon.Margin = new Padding(0, 3, 0, 3);
         btnHoaDon.Name = "btnHoaDon";
@@ -233,12 +233,12 @@ partial class FrmMain
         // 
         // btnNhanVien
         // 
-        btnNhanVien.BackColor = Color.FromArgb(30, 39, 44);
+        btnNhanVien.BackColor = Color.White;
         btnNhanVien.Cursor = Cursors.Hand;
         btnNhanVien.FlatAppearance.BorderSize = 0;
         btnNhanVien.FlatStyle = FlatStyle.Flat;
         btnNhanVien.Font = new Font("Segoe UI", 9.5F);
-        btnNhanVien.ForeColor = Color.FromArgb(218, 226, 232);
+        btnNhanVien.ForeColor = Color.FromArgb(30, 30, 30);
         btnNhanVien.Location = new Point(0, 313);
         btnNhanVien.Margin = new Padding(0, 3, 0, 3);
         btnNhanVien.Name = "btnNhanVien";
@@ -252,12 +252,12 @@ partial class FrmMain
         // 
         // btnThongKe
         // 
-        btnThongKe.BackColor = Color.FromArgb(30, 39, 44);
+        btnThongKe.BackColor = Color.White;
         btnThongKe.Cursor = Cursors.Hand;
         btnThongKe.FlatAppearance.BorderSize = 0;
         btnThongKe.FlatStyle = FlatStyle.Flat;
         btnThongKe.Font = new Font("Segoe UI", 9.5F);
-        btnThongKe.ForeColor = Color.FromArgb(218, 226, 232);
+        btnThongKe.ForeColor = Color.FromArgb(30, 30, 30);
         btnThongKe.Location = new Point(0, 362);
         btnThongKe.Margin = new Padding(0, 3, 0, 3);
         btnThongKe.Name = "btnThongKe";
@@ -271,12 +271,12 @@ partial class FrmMain
         // 
         // btnLogout
         // 
-        btnLogout.BackColor = Color.FromArgb(30, 39, 44);
+        btnLogout.BackColor = Color.White;
         btnLogout.Cursor = Cursors.Hand;
         btnLogout.FlatAppearance.BorderSize = 0;
         btnLogout.FlatStyle = FlatStyle.Flat;
         btnLogout.Font = new Font("Segoe UI", 9.5F);
-        btnLogout.ForeColor = Color.FromArgb(218, 226, 232);
+        btnLogout.ForeColor = Color.FromArgb(30, 30, 30);
         btnLogout.Location = new Point(0, 411);
         btnLogout.Margin = new Padding(0, 3, 0, 3);
         btnLogout.Name = "btnLogout";
@@ -304,8 +304,8 @@ partial class FrmMain
         // lblCurrentTitle
         // 
         lblCurrentTitle.Dock = DockStyle.Left;
-        lblCurrentTitle.Font = new Font("Segoe UI Semibold", 15F, FontStyle.Bold);
-        lblCurrentTitle.ForeColor = Color.FromArgb(44, 62, 80);
+        lblCurrentTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+        lblCurrentTitle.ForeColor = Color.Black;
         lblCurrentTitle.Location = new Point(24, 10);
         lblCurrentTitle.Name = "lblCurrentTitle";
         lblCurrentTitle.Size = new Size(350, 56);
@@ -316,8 +316,8 @@ partial class FrmMain
         // lblUserInfo
         // 
         lblUserInfo.Dock = DockStyle.Right;
-        lblUserInfo.Font = new Font("Segoe UI Semibold", 9.5F, FontStyle.Bold);
-        lblUserInfo.ForeColor = Color.FromArgb(44, 62, 80);
+        lblUserInfo.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+        lblUserInfo.ForeColor = Color.Black;
         lblUserInfo.Location = new Point(595, 10);
         lblUserInfo.Name = "lblUserInfo";
         lblUserInfo.Size = new Size(330, 56);
@@ -328,7 +328,7 @@ partial class FrmMain
         // lblClock
         // 
         lblClock.Dock = DockStyle.Right;
-        lblClock.ForeColor = Color.FromArgb(90, 105, 115);
+        lblClock.ForeColor = Color.DimGray;
         lblClock.Location = new Point(925, 10);
         lblClock.Name = "lblClock";
         lblClock.Size = new Size(170, 56);
@@ -337,7 +337,7 @@ partial class FrmMain
         // 
         // pnlContent
         // 
-        pnlContent.BackColor = Color.FromArgb(241, 244, 246);
+        pnlContent.BackColor = Color.WhiteSmoke;
         pnlContent.Dock = DockStyle.Fill;
         pnlContent.Location = new Point(245, 76);
         pnlContent.Name = "pnlContent";
@@ -352,9 +352,9 @@ partial class FrmMain
         // 
         // FrmMain
         // 
-        AutoScaleDimensions = new SizeF(7F, 17F);
+        AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
-        BackColor = Color.FromArgb(241, 244, 246);
+        BackColor = Color.WhiteSmoke;
         ClientSize = new Size(1364, 811);
         Controls.Add(pnlContent);
         Controls.Add(pnlHeader);
