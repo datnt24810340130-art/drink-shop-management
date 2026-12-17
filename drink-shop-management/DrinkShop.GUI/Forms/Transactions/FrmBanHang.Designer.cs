@@ -67,12 +67,12 @@ partial class FrmBanHang
         dgvGioHang = new DataGridView();
         pnlGhiChu = new Panel();
         txtGhiChuMon = new TextBox();
-        btnCapNhatGhiChu = new Button();
+        btnChuyenBan = new Button();
         btnXoaMon = new Button();
         pnlChuyenGop = new Panel();
         cboBanChuyenGop = new ComboBox();
-        btnChuyenBan = new Button();
         btnGopBan = new Button();
+        btnCapNhatGhiChu = new Button();
         pnlThanhToan = new Panel();
         tblThanhToan = new TableLayoutPanel();
         lblTongTien = new Label();
@@ -256,7 +256,7 @@ partial class FrmBanHang
         // pnlGhiChu
         // 
         pnlGhiChu.Controls.Add(txtGhiChuMon);
-        pnlGhiChu.Controls.Add(btnCapNhatGhiChu);
+        pnlGhiChu.Controls.Add(btnChuyenBan);
         pnlGhiChu.Controls.Add(btnXoaMon);
         pnlGhiChu.Dock = DockStyle.Bottom;
         pnlGhiChu.Location = new Point(7, 345);
@@ -267,27 +267,26 @@ partial class FrmBanHang
         // 
         // txtGhiChuMon
         // 
-        txtGhiChuMon.Dock = DockStyle.Fill;
-        txtGhiChuMon.Location = new Point(4, 4);
+        txtGhiChuMon.Location = new Point(206, 4);
         txtGhiChuMon.Name = "txtGhiChuMon";
         txtGhiChuMon.PlaceholderText = "70% đường, 50% đá...";
-        txtGhiChuMon.Size = new Size(345, 27);
+        txtGhiChuMon.Size = new Size(282, 27);
         txtGhiChuMon.TabIndex = 0;
         // 
-        // btnCapNhatGhiChu
+        // btnChuyenBan
         // 
-        btnCapNhatGhiChu.Location = new Point(0, 0);
-        btnCapNhatGhiChu.Name = "btnCapNhatGhiChu";
-        btnCapNhatGhiChu.Size = new Size(64, 32);
-        btnCapNhatGhiChu.TabIndex = 1;
-        btnCapNhatGhiChu.Text = "Cập nhật ghi chú";
-        btnCapNhatGhiChu.Click += btnCapNhatGhiChu_Click;
+        btnChuyenBan.Location = new Point(87, -1);
+        btnChuyenBan.Name = "btnChuyenBan";
+        btnChuyenBan.Size = new Size(113, 32);
+        btnChuyenBan.TabIndex = 1;
+        btnChuyenBan.Text = "Chuyển bàn";
+        btnChuyenBan.Click += btnChuyenBan_Click;
         // 
         // btnXoaMon
         // 
         btnXoaMon.Location = new Point(0, 0);
         btnXoaMon.Name = "btnXoaMon";
-        btnXoaMon.Size = new Size(68, 32);
+        btnXoaMon.Size = new Size(81, 32);
         btnXoaMon.TabIndex = 2;
         btnXoaMon.Text = "Xóa món";
         btnXoaMon.Click += btnXoaMon_Click;
@@ -295,8 +294,8 @@ partial class FrmBanHang
         // pnlChuyenGop
         // 
         pnlChuyenGop.Controls.Add(cboBanChuyenGop);
-        pnlChuyenGop.Controls.Add(btnChuyenBan);
         pnlChuyenGop.Controls.Add(btnGopBan);
+        pnlChuyenGop.Controls.Add(btnCapNhatGhiChu);
         pnlChuyenGop.Dock = DockStyle.Bottom;
         pnlChuyenGop.Location = new Point(7, 385);
         pnlChuyenGop.Name = "pnlChuyenGop";
@@ -306,31 +305,30 @@ partial class FrmBanHang
         // 
         // cboBanChuyenGop
         // 
-        cboBanChuyenGop.Dock = DockStyle.Fill;
         cboBanChuyenGop.DropDownStyle = ComboBoxStyle.DropDownList;
         cboBanChuyenGop.FormattingEnabled = true;
-        cboBanChuyenGop.Location = new Point(4, 4);
+        cboBanChuyenGop.Location = new Point(206, 4);
         cboBanChuyenGop.Name = "cboBanChuyenGop";
-        cboBanChuyenGop.Size = new Size(345, 28);
+        cboBanChuyenGop.Size = new Size(282, 28);
         cboBanChuyenGop.TabIndex = 0;
-        // 
-        // btnChuyenBan
-        // 
-        btnChuyenBan.Location = new Point(0, 0);
-        btnChuyenBan.Name = "btnChuyenBan";
-        btnChuyenBan.Size = new Size(78, 32);
-        btnChuyenBan.TabIndex = 1;
-        btnChuyenBan.Text = "Chuyển bàn";
-        btnChuyenBan.Click += btnChuyenBan_Click;
         // 
         // btnGopBan
         // 
-        btnGopBan.Location = new Point(0, 0);
+        btnGopBan.Location = new Point(87, 2);
         btnGopBan.Name = "btnGopBan";
-        btnGopBan.Size = new Size(68, 32);
+        btnGopBan.Size = new Size(113, 32);
         btnGopBan.TabIndex = 2;
         btnGopBan.Text = "Gộp bàn";
         btnGopBan.Click += btnGopBan_Click;
+        // 
+        // btnCapNhatGhiChu
+        // 
+        btnCapNhatGhiChu.Location = new Point(3, 1);
+        btnCapNhatGhiChu.Name = "btnCapNhatGhiChu";
+        btnCapNhatGhiChu.Size = new Size(78, 32);
+        btnCapNhatGhiChu.TabIndex = 1;
+        btnCapNhatGhiChu.Text = "Cập nhật ghi chú";
+        btnCapNhatGhiChu.Click += btnCapNhatGhiChu_Click;
         // 
         // pnlThanhToan
         // 
