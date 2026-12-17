@@ -44,23 +44,9 @@ partial class FrmHoaDon
         printDocHoaDon = new System.Drawing.Printing.PrintDocument();
         printPreviewHoaDon = new PrintPreviewDialog();
         splitContainer1 = new SplitContainer();
-        lblSectionHoaDon = new Label();
         dgvHoaDon = new DataGridView();
-        colMaHoaDon = new DataGridViewTextBoxColumn();
-        colTenBan = new DataGridViewTextBoxColumn();
-        colTenNhanVien = new DataGridViewTextBoxColumn();
-        colNgayTao = new DataGridViewTextBoxColumn();
-        colTongTien = new DataGridViewTextBoxColumn();
-        colGiamGia = new DataGridViewTextBoxColumn();
-        colTienKhachDua = new DataGridViewTextBoxColumn();
-        colTienThoi = new DataGridViewTextBoxColumn();
-        colTrangThai = new DataGridViewTextBoxColumn();
+        lblSectionHoaDon = new Label();
         dgvChiTiet = new DataGridView();
-        colTenSanPham = new DataGridViewTextBoxColumn();
-        colSoLuong = new DataGridViewTextBoxColumn();
-        colDonGia = new DataGridViewTextBoxColumn();
-        colThanhTien = new DataGridViewTextBoxColumn();
-        colGhiChu = new DataGridViewTextBoxColumn();
         lblSectionChiTiet = new Label();
         panel1.SuspendLayout();
         ((System.ComponentModel.ISupportInitialize)splitContainer1).BeginInit();
@@ -74,9 +60,9 @@ partial class FrmHoaDon
         // lblTitle
         // 
         lblTitle.Dock = DockStyle.Top;
-        lblTitle.Location = new Point(20, 20);
+        lblTitle.Location = new Point(18, 19);
         lblTitle.Name = "lblTitle";
-        lblTitle.Size = new Size(960, 52);
+        lblTitle.Size = new Size(853, 36);
         lblTitle.TabIndex = 0;
         lblTitle.Text = "Quản lý hóa đơn & phiếu tính tiền";
         lblTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -90,26 +76,26 @@ partial class FrmHoaDon
         panel1.Controls.Add(label2);
         panel1.Controls.Add(label1);
         panel1.Dock = DockStyle.Top;
-        panel1.Location = new Point(20, 65);
+        panel1.Location = new Point(18, 55);
         panel1.Name = "panel1";
-        panel1.Padding = new Padding(16);
-        panel1.Size = new Size(960, 122);
+        panel1.Padding = new Padding(14, 15, 14, 15);
+        panel1.Size = new Size(853, 96);
         panel1.TabIndex = 1;
         // 
         // btnLoc
         // 
-        btnLoc.Location = new Point(300, 16);
+        btnLoc.Location = new Point(267, 15);
         btnLoc.Name = "btnLoc";
-        btnLoc.Size = new Size(150, 36);
+        btnLoc.Size = new Size(133, 34);
         btnLoc.TabIndex = 4;
         btnLoc.Text = "Lọc";
         btnLoc.Click += btnLoc_Click;
         // 
         // btnInHoaDon
         // 
-        btnInHoaDon.Location = new Point(466, 16);
+        btnInHoaDon.Location = new Point(414, 15);
         btnInHoaDon.Name = "btnInHoaDon";
-        btnInHoaDon.Size = new Size(180, 36);
+        btnInHoaDon.Size = new Size(160, 34);
         btnInHoaDon.TabIndex = 5;
         btnInHoaDon.Text = "In hóa đơn";
         btnInHoaDon.Click += btnInHoaDon_Click;
@@ -118,36 +104,34 @@ partial class FrmHoaDon
         // 
         dtpDenNgay.CustomFormat = "dd/MM/yyyy";
         dtpDenNgay.Format = DateTimePickerFormat.Custom;
-        dtpDenNgay.Location = new Point(103, 59);
+        dtpDenNgay.Location = new Point(92, 56);
         dtpDenNgay.Name = "dtpDenNgay";
-        dtpDenNgay.Size = new Size(170, 29);
+        dtpDenNgay.Size = new Size(152, 27);
         dtpDenNgay.TabIndex = 3;
         // 
         // dtpTuNgay
         // 
         dtpTuNgay.CustomFormat = "dd/MM/yyyy";
         dtpTuNgay.Format = DateTimePickerFormat.Custom;
-        dtpTuNgay.Location = new Point(103, 16);
+        dtpTuNgay.Location = new Point(92, 15);
         dtpTuNgay.Name = "dtpTuNgay";
-        dtpTuNgay.Size = new Size(170, 29);
+        dtpTuNgay.Size = new Size(152, 27);
         dtpTuNgay.TabIndex = 2;
         // 
         // label2
         // 
-        label2.AutoSize = false;
-        label2.Location = new Point(18, 59);
+        label2.Location = new Point(16, 56);
         label2.Name = "label2";
-        label2.Size = new Size(76, 29);
+        label2.Size = new Size(68, 28);
         label2.TabIndex = 1;
         label2.Text = "Đến ngày :";
         label2.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // label1
         // 
-        label1.AutoSize = false;
-        label1.Location = new Point(18, 16);
+        label1.Location = new Point(16, 15);
         label1.Name = "label1";
-        label1.Size = new Size(76, 29);
+        label1.Size = new Size(68, 28);
         label1.TabIndex = 0;
         label1.Text = "Từ ngày :";
         label1.TextAlign = ContentAlignment.MiddleLeft;
@@ -169,40 +153,25 @@ partial class FrmHoaDon
         // splitContainer1
         // 
         splitContainer1.Dock = DockStyle.Fill;
-        splitContainer1.Location = new Point(20, 206);
+        splitContainer1.Location = new Point(18, 151);
         splitContainer1.Name = "splitContainer1";
         splitContainer1.Orientation = Orientation.Horizontal;
         // 
         // splitContainer1.Panel1
         // 
-        splitContainer1.Panel1.Controls.Add(lblSectionHoaDon);
         splitContainer1.Panel1.Controls.Add(dgvHoaDon);
+        splitContainer1.Panel1.Controls.Add(lblSectionHoaDon);
         splitContainer1.Panel1MinSize = 170;
-        splitContainer1.Panel1.Padding = new Padding(0);
         // 
         // splitContainer1.Panel2
         // 
         splitContainer1.Panel2.Controls.Add(dgvChiTiet);
         splitContainer1.Panel2.Controls.Add(lblSectionChiTiet);
         splitContainer1.Panel2MinSize = 170;
-        splitContainer1.Panel2.Padding = new Padding(0);
-        splitContainer1.Size = new Size(960, 424);
-        splitContainer1.SplitterDistance = 220;
+        splitContainer1.Size = new Size(853, 449);
+        splitContainer1.SplitterDistance = 232;
         splitContainer1.SplitterWidth = 8;
         splitContainer1.TabIndex = 2;
-        // 
-        // lblSectionHoaDon
-        //
-        lblSectionHoaDon.AutoSize = false;
-        lblSectionHoaDon.Dock = DockStyle.Top;
-        lblSectionHoaDon.Location = new Point(0, 0);
-        lblSectionHoaDon.Name = "lblSectionHoaDon";
-        lblSectionHoaDon.Padding = new Padding(14, 0, 0, 0);
-        lblSectionHoaDon.Size = new Size(960, 40);
-        lblSectionHoaDon.TabIndex = 1;
-        lblSectionHoaDon.Tag = "SectionHeader";
-        lblSectionHoaDon.Text = "DANH SÁCH HÓA ĐƠN";
-        lblSectionHoaDon.TextAlign = ContentAlignment.MiddleLeft;
         // 
         // dgvHoaDon
         // 
@@ -212,7 +181,7 @@ partial class FrmHoaDon
         dgvHoaDon.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvHoaDon.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvHoaDon.Dock = DockStyle.Fill;
-        dgvHoaDon.Location = new Point(0, 0);
+        dgvHoaDon.Location = new Point(0, 21);
         dgvHoaDon.MultiSelect = false;
         dgvHoaDon.Name = "dgvHoaDon";
         dgvHoaDon.ReadOnly = true;
@@ -220,57 +189,21 @@ partial class FrmHoaDon
         dgvHoaDon.RowHeadersWidth = 51;
         dgvHoaDon.RowTemplate.Height = 34;
         dgvHoaDon.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgvHoaDon.Size = new Size(320, 424);
+        dgvHoaDon.Size = new Size(853, 211);
         dgvHoaDon.TabIndex = 0;
-        dgvHoaDon.AutoGenerateColumns = false;
-        colMaHoaDon.DataPropertyName = "MaHoaDon";
-        colMaHoaDon.HeaderText = "Mã hóa đơn";
-        colMaHoaDon.Name = "MaHoaDon";
-        colMaHoaDon.ReadOnly = true;
-        colTenBan.DataPropertyName = "TenBan";
-        colTenBan.HeaderText = "Tên bàn";
-        colTenBan.Name = "TenBan";
-        colTenBan.ReadOnly = true;
-        colTenNhanVien.DataPropertyName = "TenNhanVien";
-        colTenNhanVien.HeaderText = "Thu ngân";
-        colTenNhanVien.Name = "TenNhanVien";
-        colTenNhanVien.ReadOnly = true;
-        colNgayTao.DataPropertyName = "NgayTao";
-        colNgayTao.HeaderText = "Ngày/giờ tạo";
-        colNgayTao.Name = "NgayTao";
-        colNgayTao.ReadOnly = true;
-        colTongTien.DataPropertyName = "TongTien";
-        colTongTien.HeaderText = "Tổng tiền (VNĐ)";
-        colTongTien.Name = "TongTien";
-        colTongTien.ReadOnly = true;
-        colGiamGia.DataPropertyName = "GiamGia";
-        colGiamGia.HeaderText = "Giảm giá (%)";
-        colGiamGia.Name = "GiamGia";
-        colGiamGia.ReadOnly = true;
-        colTienKhachDua.DataPropertyName = "TienKhachDua";
-        colTienKhachDua.HeaderText = "Khách đưa (VNĐ)";
-        colTienKhachDua.Name = "TienKhachDua";
-        colTienKhachDua.ReadOnly = true;
-        colTienThoi.DataPropertyName = "TienThoi";
-        colTienThoi.HeaderText = "Tiền thối (VNĐ)";
-        colTienThoi.Name = "TienThoi";
-        colTienThoi.ReadOnly = true;
-        colTrangThai.DataPropertyName = "TrangThai";
-        colTrangThai.HeaderText = "Trạng thái";
-        colTrangThai.Name = "TrangThai";
-        colTrangThai.ReadOnly = true;
-        dgvHoaDon.Columns.AddRange(new DataGridViewColumn[] {
-            colMaHoaDon,
-            colTenBan,
-            colTenNhanVien,
-            colNgayTao,
-            colTongTien,
-            colGiamGia,
-            colTienKhachDua,
-            colTienThoi,
-            colTrangThai
-        });
         dgvHoaDon.CellClick += dgvHoaDon_CellClick;
+        dgvHoaDon.CellContentClick += dgvHoaDon_CellContentClick;
+        // 
+        // lblSectionHoaDon
+        // 
+        lblSectionHoaDon.Dock = DockStyle.Top;
+        lblSectionHoaDon.Location = new Point(0, 0);
+        lblSectionHoaDon.Name = "lblSectionHoaDon";
+        lblSectionHoaDon.Padding = new Padding(12, 0, 0, 0);
+        lblSectionHoaDon.Size = new Size(853, 21);
+        lblSectionHoaDon.TabIndex = 1;
+        lblSectionHoaDon.Tag = "SectionHeader";
+        lblSectionHoaDon.Text = "DANH SÁCH HÓA ĐƠN";
         // 
         // dgvChiTiet
         // 
@@ -278,50 +211,21 @@ partial class FrmHoaDon
         dgvChiTiet.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvChiTiet.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvChiTiet.Dock = DockStyle.Fill;
-        dgvChiTiet.Location = new Point(0, 21);
+        dgvChiTiet.Location = new Point(0, 38);
         dgvChiTiet.Name = "dgvChiTiet";
         dgvChiTiet.ReadOnly = true;
         dgvChiTiet.RowHeadersVisible = false;
         dgvChiTiet.RowHeadersWidth = 51;
-        dgvChiTiet.Size = new Size(636, 403);
+        dgvChiTiet.Size = new Size(853, 171);
         dgvChiTiet.TabIndex = 1;
-        dgvChiTiet.AutoGenerateColumns = false;
-        colTenSanPham.DataPropertyName = "TenSanPham";
-        colTenSanPham.HeaderText = "Tên đồ uống";
-        colTenSanPham.Name = "TenSanPham";
-        colTenSanPham.ReadOnly = true;
-        colSoLuong.DataPropertyName = "SoLuong";
-        colSoLuong.HeaderText = "Số lượng";
-        colSoLuong.Name = "SoLuong";
-        colSoLuong.ReadOnly = true;
-        colDonGia.DataPropertyName = "DonGia";
-        colDonGia.HeaderText = "Đơn giá (VNĐ)";
-        colDonGia.Name = "DonGia";
-        colDonGia.ReadOnly = true;
-        colThanhTien.DataPropertyName = "ThanhTien";
-        colThanhTien.HeaderText = "Thành tiền (VNĐ)";
-        colThanhTien.Name = "ThanhTien";
-        colThanhTien.ReadOnly = true;
-        colGhiChu.DataPropertyName = "GhiChu";
-        colGhiChu.HeaderText = "Ghi chú (Đường/Đá)";
-        colGhiChu.Name = "GhiChu";
-        colGhiChu.ReadOnly = true;
-        dgvChiTiet.Columns.AddRange(new DataGridViewColumn[] {
-            colTenSanPham,
-            colSoLuong,
-            colDonGia,
-            colThanhTien,
-            colGhiChu
-        });
         // 
         // lblSectionChiTiet
-        //
-        lblSectionChiTiet.AutoSize = false;
+        // 
         lblSectionChiTiet.Dock = DockStyle.Top;
         lblSectionChiTiet.Location = new Point(0, 0);
         lblSectionChiTiet.Name = "lblSectionChiTiet";
-        lblSectionChiTiet.Padding = new Padding(14, 0, 0, 0);
-        lblSectionChiTiet.Size = new Size(636, 40);
+        lblSectionChiTiet.Padding = new Padding(12, 0, 0, 0);
+        lblSectionChiTiet.Size = new Size(853, 38);
         lblSectionChiTiet.TabIndex = 0;
         lblSectionChiTiet.Tag = "SectionHeader";
         lblSectionChiTiet.Text = "CHI TIẾT HÓA ĐƠN / MÓN ĐÃ GỌI";
@@ -329,22 +233,19 @@ partial class FrmHoaDon
         // 
         // FrmHoaDon
         // 
-        AutoScaleDimensions = new SizeF(9F, 21F);
+        AutoScaleDimensions = new SizeF(8F, 20F);
         AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1000, 650);
+        ClientSize = new Size(889, 619);
         Controls.Add(splitContainer1);
         Controls.Add(panel1);
         Controls.Add(lblTitle);
         Name = "FrmHoaDon";
-        Padding = new Padding(20);
+        Padding = new Padding(18, 19, 18, 19);
         Text = "Quản lý hóa đơn";
         Load += FrmHoaDon_Load;
         panel1.ResumeLayout(false);
-        panel1.PerformLayout();
         splitContainer1.Panel1.ResumeLayout(false);
-        splitContainer1.Panel1.PerformLayout();
         splitContainer1.Panel2.ResumeLayout(false);
-        splitContainer1.Panel2.PerformLayout();
         ((System.ComponentModel.ISupportInitialize)splitContainer1).EndInit();
         splitContainer1.ResumeLayout(false);
         ((System.ComponentModel.ISupportInitialize)dgvHoaDon).EndInit();

@@ -95,6 +95,7 @@ public partial class FrmBanHang : Form
         {
             _banDangChon = ban;
             lblBanDangChon.Text = $"Đang phục vụ: {ban.TenBan} ({ban.TrangThai})";
+            cboBanChuyenGop.SelectedValue = ban.MaBan; 
 
             _hoaDonHienTai = _hoaDonBLL.GetHoaDonChuaThanhToan(ban.MaBan);
             _gioHang = _hoaDonHienTai != null
@@ -112,8 +113,8 @@ public partial class FrmBanHang : Form
         {
             Button btnMon = new()
             {
-                Width = 122,
-                Height = 82,
+                Width = 135,
+                Height = 90,
                 Margin = new Padding(6),
                 Text = $"{sp.TenSanPham}\n{sp.DonGia:N0} đ"
             };
@@ -219,12 +220,20 @@ public partial class FrmBanHang : Form
             return;
         }
 
+        // Tự động lấy chữ đang có trong ô ghi chú gán vào món đang chọn trên bảng
+        if (!string.IsNullOrWhiteSpace(txtGhiChuMon.Text) && dgvGioHang.CurrentRow?.DataBoundItem is ChiTietHoaDonDTO monDangChon)
+        {
+            monDangChon.GhiChu = txtGhiChuMon.Text.Trim();
+            txtGhiChuMon.Clear();
+        }
+
         int maNV = UserSession.MaNV > 0 ? UserSession.MaNV : 1;
         if (_hoaDonBLL.LuuOrder(_banDangChon.MaBan, maNV, _gioHang, out string msg))
         {
             MessageBox.Show(msg, "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
             LoadSoDoBan();
             _hoaDonHienTai = _hoaDonBLL.GetHoaDonChuaThanhToan(_banDangChon.MaBan);
+            HienThiGioHang(); // Cập nhật lại bảng để hiện ghi chú ngay
         }
         else
         {

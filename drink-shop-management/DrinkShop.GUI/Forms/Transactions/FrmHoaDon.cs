@@ -34,6 +34,10 @@ public partial class FrmHoaDon : Form
         grid.ReadOnly = true;
         grid.RowHeadersVisible = false;
         grid.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+        grid.EnableHeadersVisualStyles = false;
+        grid.ColumnHeadersVisible = true;
+        grid.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
+        grid.ColumnHeadersHeight = 45;
     }
 
     private static void ConfigureHoaDonColumns(DataGridView grid)
@@ -49,7 +53,7 @@ public partial class FrmHoaDon : Form
         ConfigureColumn(grid, "GiamGia", "Giảm giá (%)", 5, 10, DataGridViewContentAlignment.MiddleRight, 90);
         ConfigureColumn(grid, "TienKhachDua", "Khách đưa (VNĐ)", 6, 15, DataGridViewContentAlignment.MiddleRight, 115);
         ConfigureColumn(grid, "TienThoi", "Tiền thối (VNĐ)", 7, 15, DataGridViewContentAlignment.MiddleRight, 115);
-        ConfigureColumn(grid, "TrangThai", "Trạng thái", 8, 12, DataGridViewContentAlignment.MiddleCenter, 105);
+        ConfigureColumn(grid, "TrangThai", "Trạng thái", 8, 16, DataGridViewContentAlignment.MiddleCenter, 130);
 
         SetColumnFormat(grid, "NgayTao", "dd/MM/yyyy HH:mm");
         SetColumnFormat(grid, "TongTien", "N0");
@@ -222,5 +226,10 @@ public partial class FrmHoaDon : Form
         g.DrawString($"KHÁCH CẦN TRẢ: {thanhToan:N0} VNĐ", fontDam, brush, left + 280, y); y += 24;
 
         g.DrawString("Cảm ơn quý khách và hẹn gặp lại!", fontDam, brush, left + 120, y);
+    }
+
+    private void dgvHoaDon_CellContentClick(object sender, DataGridViewCellEventArgs e)
+    {
+
     }
 }
