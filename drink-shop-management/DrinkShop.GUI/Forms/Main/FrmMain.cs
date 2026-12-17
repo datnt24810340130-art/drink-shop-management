@@ -36,7 +36,7 @@ public partial class FrmMain : Form
         ApplyRoleVisibility();
         UpdateClock();
         clockTimer.Start();
-        OpenPage("Dashboard", new NavigationPageForm("Dashboard", "Chào mừng đến với hệ thống quản lý Drink Shop."));
+        OpenPage("Dashboard", new FrmDashboard(OpenBanHangFromDashboard));
     }
 
     private void FrmMain_FormClosed(object? sender, FormClosedEventArgs e)
@@ -51,7 +51,7 @@ public partial class FrmMain : Form
 
     private void BtnDashboard_Click(object? sender, EventArgs e)
     {
-        OpenPage("Dashboard", new NavigationPageForm("Dashboard", "Tổng quan hoạt động cửa hàng Drink Shop."));
+        OpenPage("Dashboard", new FrmDashboard(OpenBanHangFromDashboard));
     }
 
     private void BtnBanHang_Click(object? sender, EventArgs e)
@@ -130,30 +130,28 @@ public partial class FrmMain : Form
         lblClock.Text = DateTime.Now.ToString("dd/MM/yyyy  HH:mm:ss");
     }
 
-    private sealed class NavigationPageForm : Form
+    private void OpenBanHangFromDashboard()
     {
-        public NavigationPageForm(string title, string description)
-        {
-            BackColor = Color.White;
-            Padding = new Padding(32);
-            var titleLabel = new Label
-            {
-                Text = title,
-                Dock = DockStyle.Top,
-                Height = 55,
-                Font = new Font("Segoe UI", 18F, FontStyle.Bold),
-                ForeColor = Color.Black
-            };
-            var descriptionLabel = new Label
-            {
-                Text = description,
-                Dock = DockStyle.Top,
-                Height = 45,
-                Font = new Font("Segoe UI", 10.5F),
-                ForeColor = Color.DimGray
-            };
-            Controls.Add(descriptionLabel);
-            Controls.Add(titleLabel);
-        }
+        OpenPage("Bán hàng", new FrmBanHang());
+    }
+
+    private void lblBrand_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblCurrentTitle_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void label1_Click(object sender, EventArgs e)
+    {
+
+    }
+
+    private void lblUserInfo_Click(object sender, EventArgs e)
+    {
+
     }
 }

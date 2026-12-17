@@ -11,7 +11,7 @@ Phần mềm quản lý quán nước (trà sữa, cà phê) được xây dựn
 
 ## 1. Mục tiêu dự án
 Xây dựng ứng dụng desktop hỗ trợ các nghiệp vụ quản lý bán hàng cơ bản và chuyên nghiệp cho một quán nước:
-- Đăng nhập, phân quyền và quản lý tài khoản nhân viên.
+- Đăng nhập, phân quyền, màn hình tổng quan Dashboard (`FrmDashboard`) và quản lý tài khoản nhân viên.
 - Quản lý danh mục đồ uống và danh sách sản phẩm (kèm hình ảnh minh họa).
 - Quản lý sơ đồ bàn trực quan theo trạng thái phục vụ (*Trống*, *Có khách*, *Đã đặt*).
 - Lập order bán hàng tại bàn (POS), hỗ trợ ghi chú định lượng (đường/đá/topping).
@@ -42,22 +42,23 @@ Phạm vi ban đầu được thiết kế ở mức vừa phải, chặt chẽ 
 
 ## 3. Phạm vi chức năng và phân công
 
-### 👤 Thành viên 1: Nguyễn Thành Đạt — Hệ thống & Nền tảng
-- `FrmLogin`: Đăng nhập, xác thực tài khoản và lưu phiên làm việc.
-- `FrmMain`: Màn hình chính, thanh điều hướng (Sidebar) và cơ chế nhúng Form con vào Content Panel.
+###  Thành viên 1: Nguyễn Thành Đạt — Hệ thống & Nền tảng
+- `FrmLogin`: Đăng nhập, xác thực tài khoản SHA-256, lưu phiên làm việc và giao diện nền sáng nhúng tài nguyên cục bộ (`FrmLogin.resx`).
+- `FrmMain`: Màn hình chính, thanh điều hướng (Sidebar), Header hiển thị đồng hồ/tài khoản thời gian thực, phân quyền ẩn/hiện menu và cơ chế nhúng Form con vào Content Panel.
+- `FrmDashboard`: Màn hình tổng quan hoạt động quán hôm nay (4 thẻ KPI: doanh thu hôm nay, hóa đơn hôm nay, bàn đang có khách, sản phẩm đang bán; sơ đồ trạng thái bàn 3 màu trực quan đồng bộ với `FrmBanHang`; danh sách 10 hóa đơn gần đây; nút mở nhanh Bán hàng và Làm mới).
 - `FrmNhanVien`: Quản lý danh sách nhân viên, tài khoản và phân quyền (Admin / Thu ngân).
 - **Trách nhiệm kỹ thuật**: Thiết kế kiến trúc 3 lớp, xây dựng `DatabaseHelper.cs`, quản lý file schema SQL Server, điều phối GitHub repository, thiết lập quy ước code, tích hợp và kiểm thử tổng thể.
 
-### 👤 Thành viên 2: Nguyễn Trọng Hiếu — Bán hàng POS & Bàn nước
+###  Thành viên 2: Nguyễn Trọng Hiếu — Bán hàng POS & Bàn nước
 - `FrmBan`: Quản lý danh sách và sơ đồ bàn (thêm, sửa, xóa, đổi trạng thái bàn).
 - `FrmBanHang` (hoặc `FrmPOS`): Giao diện bán hàng trực quan (sơ đồ bàn đổi màu, menu chọn món nhanh, giỏ hàng, tăng/giảm số lượng, ghi chú đường/đá).
 - `FrmHoaDon`: Quản lý danh sách hóa đơn, xem chi tiết hóa đơn cũ, thanh toán và in phiếu tính tiền.
 - **Nghiệp vụ phối hợp**: Xử lý chuyển bàn, gộp bàn và áp dụng giao dịch `SqlTransaction` khi thanh toán.
 
-### 👤 Thành viên 3: Lê Tuấn Anh — Thực đơn & Báo cáo Thống kê
+###  Thành viên 3: Lê Tuấn Anh — Thực đơn & Báo cáo Thống kê
 - `FrmDanhMuc`: Quản lý danh mục đồ uống (thêm, sửa, xóa, tìm kiếm danh mục).
 - `FrmSanPham`: Quản lý sản phẩm đồ uống (thêm, sửa, xóa, upload ảnh món, định dạng giá bán VNĐ).
-- `FrmThongKe`: Màn hình Dashboard KPI, thống kê doanh thu theo mốc thời gian, bảng xếp hạng Top 5 đồ uống bán chạy nhất và trực quan hóa bằng biểu đồ Chart.
+- `FrmThongKe`: Màn hình Báo cáo Thống kê KPI, thống kê doanh thu theo mốc thời gian, bảng xếp hạng Top 10 đồ uống bán chạy nhất và trực quan hóa bằng biểu đồ cột.
 
 *Phân công trên là phân công chính. Các thành viên vẫn cần phối hợp chặt chẽ khi chức năng của mình sử dụng dữ liệu do thành viên khác quản lý.*
 
@@ -92,10 +93,13 @@ DrinkShop/
 │   │   │   ├── FrmLogin.cs
 │   │   │   ├── FrmLogin.Designer.cs
 │   │   │   └── FrmLogin.resx
-│   │   ├── Main/                      # Màn hình chính & Điều hướng
+│   │   ├── Main/                      # Màn hình chính, Điều hướng & Tổng quan Dashboard
 │   │   │   ├── FrmMain.cs
 │   │   │   ├── FrmMain.Designer.cs
-│   │   │   └── FrmMain.resx
+│   │   │   ├── FrmMain.resx
+│   │   │   ├── FrmDashboard.cs
+│   │   │   ├── FrmDashboard.Designer.cs
+│   │   │   └── FrmDashboard.resx
 │   │   ├── Employees/                 # Phân hệ Quản lý Nhân sự
 │   │   │   ├── FrmNhanVien.cs
 │   │   │   ├── FrmNhanVien.Designer.cs
@@ -294,7 +298,7 @@ Ví dụ Connection String minh họa trong `App.config`:
 ```
 main
 └── develop
-    ├── feature/system-management     # Thành viên 1: Đăng nhập, Main, Nhân viên, Core
+    ├── feature/system-management     # Thành viên 1: Đăng nhập, Main, Dashboard, Nhân viên, Core
     ├── feature/pos-sales-billing     # Thành viên 2: Bàn, Bán hàng POS, Hóa đơn
     └── feature/product-menu-report   # Thành viên 3: Danh mục, Sản phẩm, Thống kê
 ```
@@ -426,6 +430,7 @@ public static class FormHelper
 
 ### 🎯 Chức năng
 - [ ] Đăng nhập đúng/sai thông báo rõ ràng, phân quyền chuẩn (Admin / Thu ngân).
+- [ ] Màn hình tổng quan `FrmDashboard` hiển thị đúng KPI hôm nay, sơ đồ trạng thái bàn 3 màu và danh sách hóa đơn gần đây.
 - [ ] CRUD danh mục đồ uống và sản phẩm đồ uống hoạt động chuẩn xác.
 - [ ] Tìm kiếm dữ liệu sản phẩm, hóa đơn hoạt động mượt mà.
 - [ ] Đổi trạng thái bàn chính xác (*Trống* -> *Có khách* -> *Trống*).
